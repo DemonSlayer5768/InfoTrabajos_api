@@ -42,9 +42,7 @@ export class AuthService {
     const existing = await this.prisma.users.findUnique({
       where: { email: dto.email },
     });
-    if (existing) {
-      throw new ConflictException('El correo ya está registrado');
-    }
+    if (existing) throw new ConflictException('El correo ya está registrado');
 
     const passwordHash = await bcrypt.hash(dto.password, 12);
     const roleNames = INTENT_ROLES[dto.intent];
@@ -66,25 +64,26 @@ export class AuthService {
       });
 
       await tx.user_roles.createMany({
-        data: roles.map((r) => ({
-          user_id: created.id,
-          role_id: r.id,
-        })),
+        data: roles.map((r) => ({ user_id: created.id, role_id: r.id })),
       });
 
       return created;
     });
 
     const roles = await this.getRolesForUser(user.id);
+    const tokens = await this.issueTokens(user.id, user.email, roles);
+
     return {
       user: {
         id: user.id.toString(),
         name: user.name,
         lastName: user.last_name,
         email: user.email,
+        phone: user.phone,
         status: user.status,
         roles,
       },
+      ...tokens,
     };
   }
 
@@ -92,23 +91,30 @@ export class AuthService {
     const user = await this.prisma.users.findUnique({
       where: { email: dto.email },
     });
+    if (!user) throw new UnauthorizedException('Credenciales inválidas');
 
-    const dummyHash =
-      '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LgdLh3h/FvKqPpJcO';
-    const valid = await bcrypt.compare(
-      dto.password,
-      user?.password_hash ?? dummyHash,
-    );
-    if (!user || !valid) {
-      throw new UnauthorizedException('Credenciales inválidas');
-    }
+    const valid = await bcrypt.compare(dto.password, user.password_hash);
+    if (!valid) throw new UnauthorizedException('Credenciales inválidas');
 
     if (user.status === 'SUSPENDED' || user.status === 'INACTIVE') {
       throw new ForbiddenException('Cuenta no disponible');
     }
 
     const roles = await this.getRolesForUser(user.id);
-    return this.issueTokens(user.id, user.email, roles);
+    const tokens = await this.issueTokens(user.id, user.email, roles);
+
+    return {
+      user: {
+        id: user.id.toString(),
+        name: user.name,
+        lastName: user.last_name,
+        email: user.email,
+        phone: user.phone,
+        status: user.status,
+        roles,
+      },
+      ...tokens,
+    };
   }
 
   private async issueTokens(userId: bigint, email: string, roles: string[]) {
