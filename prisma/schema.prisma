@@ -1,0 +1,297 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model addresses {
+  id              BigInt         @id @default(autoincrement()) @db.UnsignedBigInt
+  user_id         BigInt         @db.UnsignedBigInt
+  alias           String?        @db.VarChar(50)
+  street          String         @db.VarChar(150)
+  exterior_number String?        @db.VarChar(20)
+  interior_number String?        @db.VarChar(20)
+  neighborhood    String?        @db.VarChar(120)
+  city            String         @db.VarChar(100)
+  state           String         @db.VarChar(100)
+  postal_code     String?        @db.VarChar(10)
+  country         String?        @default("México") @db.VarChar(80)
+  latitude        Decimal?       @db.Decimal(10, 7)
+  longitude       Decimal?       @db.Decimal(10, 7)
+  is_default      Boolean?       @default(false)
+  created_at      DateTime?      @default(now()) @db.Timestamp(0)
+  users           users          @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_addresses_user")
+  job_requests    job_requests[]
+
+  @@index([state, city], map: "idx_address_location")
+  @@index([user_id], map: "idx_address_user")
+}
+
+model categories {
+  id               BigInt       @id @default(autoincrement()) @db.UnsignedBigInt
+  parent_id        BigInt?      @db.UnsignedBigInt
+  name             String       @db.VarChar(100)
+  slug             String       @unique(map: "slug") @db.VarChar(120)
+  description      String?      @db.Text
+  icon             String?      @db.VarChar(100)
+  status           Boolean?     @default(true)
+  created_at       DateTime?    @default(now()) @db.Timestamp(0)
+  categories       categories?  @relation("categoriesTocategories", fields: [parent_id], references: [id], onUpdate: Restrict, map: "fk_categories_parent")
+  other_categories categories[] @relation("categoriesTocategories")
+  services         services[]
+
+  @@index([parent_id], map: "fk_categories_parent")
+}
+
+model client_profiles {
+  id         BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  user_id    BigInt    @unique(map: "user_id") @db.UnsignedBigInt
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  users      users     @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_client_profiles_user")
+}
+
+model conversations {
+  id             BigInt       @id @default(autoincrement()) @db.UnsignedBigInt
+  job_request_id BigInt       @unique(map: "job_request_id") @db.UnsignedBigInt
+  created_at     DateTime?    @default(now()) @db.Timestamp(0)
+  job_requests   job_requests @relation(fields: [job_request_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_conversations_job_request")
+  messages       messages[]
+}
+
+model email_verification_tokens {
+  id         BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  user_id    BigInt    @db.UnsignedBigInt
+  token_hash String    @unique(map: "token_hash") @db.VarChar(255)
+  expires_at DateTime  @db.DateTime(0)
+  used_at    DateTime? @db.DateTime(0)
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  users      users     @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_evt_user")
+
+  @@index([user_id], map: "fk_evt_user")
+}
+
+model job_requests {
+  id                                  BigInt               @id @default(autoincrement()) @db.UnsignedBigInt
+  client_id                           BigInt               @db.UnsignedBigInt
+  worker_id                           BigInt               @db.UnsignedBigInt
+  service_id                          BigInt?              @db.UnsignedBigInt
+  address_id                          BigInt?              @db.UnsignedBigInt
+  title                               String               @db.VarChar(150)
+  description                         String               @db.Text
+  proposed_price                      Decimal?             @db.Decimal(10, 2)
+  scheduled_at                        DateTime?            @db.DateTime(0)
+  status                              job_requests_status? @default(PENDING)
+  created_at                          DateTime?            @default(now()) @db.Timestamp(0)
+  updated_at                          DateTime?            @default(now()) @db.Timestamp(0)
+  conversations                       conversations?
+  addresses                           addresses?           @relation(fields: [address_id], references: [id], onUpdate: Restrict, map: "fk_job_requests_address")
+  users_job_requests_client_idTousers users                @relation("job_requests_client_idTousers", fields: [client_id], references: [id], onUpdate: Restrict, map: "fk_job_requests_client")
+  services                            services?            @relation(fields: [service_id], references: [id], onUpdate: Restrict, map: "fk_job_requests_service")
+  users_job_requests_worker_idTousers users                @relation("job_requests_worker_idTousers", fields: [worker_id], references: [id], onUpdate: Restrict, map: "fk_job_requests_worker")
+  reviews                             reviews?
+
+  @@index([address_id], map: "fk_job_requests_address")
+  @@index([service_id], map: "fk_job_requests_service")
+  @@index([client_id], map: "idx_requests_client")
+  @@index([status], map: "idx_requests_status")
+  @@index([worker_id], map: "idx_requests_worker")
+}
+
+model messages {
+  id              BigInt        @id @default(autoincrement()) @db.UnsignedBigInt
+  conversation_id BigInt        @db.UnsignedBigInt
+  sender_id       BigInt        @db.UnsignedBigInt
+  content         String        @db.Text
+  read_at         DateTime?     @db.DateTime(0)
+  created_at      DateTime?     @default(now()) @db.Timestamp(0)
+  conversations   conversations @relation(fields: [conversation_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_messages_conversation")
+  users           users         @relation(fields: [sender_id], references: [id], onUpdate: Restrict, map: "fk_messages_sender")
+
+  @@index([sender_id], map: "fk_messages_sender")
+  @@index([conversation_id, created_at], map: "idx_messages_conversation")
+}
+
+model notifications {
+  id         BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  user_id    BigInt    @db.UnsignedBigInt
+  title      String    @db.VarChar(150)
+  message    String    @db.Text
+  type       String?   @db.VarChar(50)
+  read_at    DateTime? @db.DateTime(0)
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  users      users     @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_notifications_user")
+
+  @@index([user_id, read_at], map: "idx_notifications_user")
+}
+
+model password_reset_tokens {
+  id         BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  user_id    BigInt    @db.UnsignedBigInt
+  token_hash String    @unique(map: "token_hash") @db.VarChar(255)
+  expires_at DateTime  @db.DateTime(0)
+  used_at    DateTime? @db.DateTime(0)
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  users      users     @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_prt_user")
+
+  @@index([user_id], map: "fk_prt_user")
+}
+
+model refresh_tokens {
+  id         BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  user_id    BigInt    @db.UnsignedBigInt
+  token_hash String    @unique(map: "token_hash") @db.VarChar(255)
+  expires_at DateTime  @db.DateTime(0)
+  revoked_at DateTime? @db.DateTime(0)
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  users      users     @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_refresh_tokens_user")
+
+  @@index([user_id], map: "idx_refresh_user")
+}
+
+model reviews {
+  id                             BigInt       @id @default(autoincrement()) @db.UnsignedBigInt
+  job_request_id                 BigInt       @unique(map: "uq_review_request") @db.UnsignedBigInt
+  client_id                      BigInt       @db.UnsignedBigInt
+  worker_id                      BigInt       @db.UnsignedBigInt
+  rating                         Int          @db.UnsignedTinyInt
+  comment                        String?      @db.Text
+  created_at                     DateTime?    @default(now()) @db.Timestamp(0)
+  users_reviews_client_idTousers users        @relation("reviews_client_idTousers", fields: [client_id], references: [id], onUpdate: Restrict, map: "fk_reviews_client")
+  job_requests                   job_requests @relation(fields: [job_request_id], references: [id], onUpdate: Restrict, map: "fk_reviews_job_request")
+  users_reviews_worker_idTousers users        @relation("reviews_worker_idTousers", fields: [worker_id], references: [id], onUpdate: Restrict, map: "fk_reviews_worker")
+
+  @@index([client_id], map: "fk_reviews_client")
+  @@index([worker_id], map: "idx_reviews_worker")
+}
+
+model roles {
+  id          Int          @id @default(autoincrement()) @db.UnsignedTinyInt
+  name_role   String       @unique(map: "name") @db.VarChar(30)
+  description String?      @db.VarChar(150)
+  user_roles  user_roles[]
+}
+
+model service_images {
+  id         BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  service_id BigInt    @db.UnsignedBigInt
+  image_url  String    @db.VarChar(500)
+  is_primary Boolean?  @default(false)
+  position   Int?      @default(0) @db.UnsignedSmallInt
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  services   services  @relation(fields: [service_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_service_images_service")
+
+  @@index([service_id], map: "fk_service_images_service")
+}
+
+model services {
+  id             BigInt               @id @default(autoincrement()) @db.UnsignedBigInt
+  worker_id      BigInt               @db.UnsignedBigInt
+  category_id    BigInt               @db.UnsignedBigInt
+  title          String               @db.VarChar(150)
+  slug           String               @unique(map: "slug") @db.VarChar(180)
+  description    String               @db.Text
+  price          Decimal?             @db.Decimal(10, 2)
+  price_type     services_price_type? @default(NEGOTIABLE)
+  status         services_status?     @default(DRAFT)
+  created_at     DateTime?            @default(now()) @db.Timestamp(0)
+  updated_at     DateTime?            @default(now()) @db.Timestamp(0)
+  job_requests   job_requests[]
+  service_images service_images[]
+  categories     categories           @relation(fields: [category_id], references: [id], onUpdate: Restrict, map: "fk_services_category")
+  users          users                @relation(fields: [worker_id], references: [id], onUpdate: Restrict, map: "fk_services_worker")
+
+  @@index([category_id], map: "idx_services_category")
+  @@index([status], map: "idx_services_status")
+  @@index([worker_id], map: "idx_services_worker")
+}
+
+model user_roles {
+  user_id BigInt @db.UnsignedBigInt
+  role_id Int    @db.UnsignedTinyInt
+  roles   roles  @relation(fields: [role_id], references: [id], onUpdate: Restrict, map: "fk_user_roles_role")
+  users   users  @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_user_roles_user")
+
+  @@id([user_id, role_id])
+  @@index([role_id], map: "fk_user_roles_role")
+}
+
+model users {
+  id                                         BigInt                      @id @default(autoincrement()) @db.UnsignedBigInt
+  name                                       String                      @db.VarChar(100)
+  last_name                                  String                      @db.VarChar(100)
+  email                                      String                      @unique(map: "email") @db.VarChar(150)
+  password_hash                              String                      @db.VarChar(255)
+  phone                                      String?                     @db.VarChar(20)
+  profile_image                              String?                     @db.VarChar(500)
+  email_verified_at                          DateTime?                   @db.DateTime(0)
+  status                                     users_status                @default(PENDING)
+  created_at                                 DateTime?                   @default(now()) @db.Timestamp(0)
+  updated_at                                 DateTime?                   @default(now()) @db.Timestamp(0)
+  addresses                                  addresses[]
+  client_profiles                            client_profiles?
+  email_verification_tokens                  email_verification_tokens[]
+  job_requests_job_requests_client_idTousers job_requests[]              @relation("job_requests_client_idTousers")
+  job_requests_job_requests_worker_idTousers job_requests[]              @relation("job_requests_worker_idTousers")
+  messages                                   messages[]
+  notifications                              notifications[]
+  password_reset_tokens                      password_reset_tokens[]
+  refresh_tokens                             refresh_tokens[]
+  reviews_reviews_client_idTousers           reviews[]                   @relation("reviews_client_idTousers")
+  reviews_reviews_worker_idTousers           reviews[]                   @relation("reviews_worker_idTousers")
+  services                                   services[]
+  user_roles                                 user_roles[]
+  worker_profiles                            worker_profiles?
+}
+
+model worker_profiles {
+  id               BigInt                        @id @default(autoincrement()) @db.UnsignedBigInt
+  user_id          BigInt                        @unique(map: "user_id") @db.UnsignedBigInt
+  description      String?                       @db.Text
+  experience_years Int?                          @default(0) @db.UnsignedSmallInt
+  occupation       String?                       @db.VarChar(120)
+  availability     worker_profiles_availability? @default(AVAILABLE)
+  average_rating   Decimal?                      @default(0.00) @db.Decimal(3, 2)
+  total_reviews    Int?                          @default(0) @db.UnsignedInt
+  verified         Boolean?                      @default(false)
+  created_at       DateTime?                     @default(now()) @db.Timestamp(0)
+  updated_at       DateTime?                     @default(now()) @db.Timestamp(0)
+  users            users                         @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_worker_profiles_user")
+}
+
+enum worker_profiles_availability {
+  AVAILABLE
+  BUSY
+  UNAVAILABLE
+}
+
+enum services_price_type {
+  FIXED
+  HOURLY
+  NEGOTIABLE
+}
+
+enum services_status {
+  DRAFT
+  PUBLISHED
+  PAUSED
+  DELETED
+}
+
+enum users_status {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  PENDING
+}
+
+enum job_requests_status {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+  IN_PROGRESS
+  COMPLETED
+}
