@@ -2,6 +2,7 @@ import {
   Injectable,
   BadRequestException,
   InternalServerErrorException,
+  Logger,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { google } from 'googleapis';
@@ -11,6 +12,7 @@ import { randomBytes } from 'node:crypto';
 export class EmailService {
   private readonly oauth2Client;
   private readonly states = new Map<string, number>();
+  private readonly logger = new Logger(EmailService.name);
 
   private readonly scopes = ['https://www.googleapis.com/auth/gmail.send'];
 
@@ -126,7 +128,14 @@ export class EmailService {
         success: true,
         messageId: response.data.id,
       };
-    } catch {
+    } catch (error: any) {
+      this.logger.error(
+        'Error al enviar correo mediante Gmail API',
+        error?.response?.data
+          ? JSON.stringify(error.response.data)
+          : (error?.message ?? 'Error desconocido'),
+      );
+
       throw new InternalServerErrorException(
         'No se pudo enviar el correo mediante Gmail API.',
       );
