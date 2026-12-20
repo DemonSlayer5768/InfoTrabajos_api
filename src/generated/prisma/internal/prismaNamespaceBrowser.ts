@@ -288,7 +288,10 @@ export const UsersScalarFieldEnum = {
   email_verified_at: 'email_verified_at',
   status: 'status',
   created_at: 'created_at',
-  updated_at: 'updated_at'
+  updated_at: 'updated_at',
+  email_validation_status: 'email_validation_status',
+  email_validation_reason: 'email_validation_reason',
+  email_validated_at: 'email_validated_at'
 } as const
 
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
@@ -434,7 +437,9 @@ export const usersOrderByRelevanceFieldEnum = {
   email: 'email',
   password_hash: 'password_hash',
   phone: 'phone',
-  profile_image: 'profile_image'
+  profile_image: 'profile_image',
+  email_validation_status: 'email_validation_status',
+  email_validation_reason: 'email_validation_reason'
 } as const
 
 export type usersOrderByRelevanceFieldEnum = (typeof usersOrderByRelevanceFieldEnum)[keyof typeof usersOrderByRelevanceFieldEnum]

@@ -6,6 +6,7 @@ import {
   MinLength,
   MaxLength,
 } from 'class-validator';
+import { Transform } from 'class-transformer';
 
 export type RegisterIntent = 'CLIENT' | 'WORKER' | 'BOTH';
 
@@ -18,6 +19,9 @@ export class RegisterDto {
   @MaxLength(100)
   lastName!: string;
 
+  @Transform(({ value }) =>
+    typeof value === 'string' ? value.trim().toLowerCase() : value,
+  )
   @IsEmail()
   @MaxLength(150)
   email!: string;

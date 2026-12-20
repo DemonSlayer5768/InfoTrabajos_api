@@ -10,6 +10,7 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
 import { UsersModule } from './users/user.module.js';
 import { WorkersModule } from './workers/workers.module.js';
+import { EmailValidationModule } from './email-validation/email-validation.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -26,6 +27,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     UsersModule,
     WorkersModule,
+    EmailValidationModule,
   ],
   controllers: [AppController],
   providers: [

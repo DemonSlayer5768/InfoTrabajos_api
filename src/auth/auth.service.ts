@@ -3,7 +3,9 @@ import {
   ConflictException,
   UnauthorizedException,
   ForbiddenException,
+  BadRequestException,
 } from '@nestjs/common';
+
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
@@ -11,6 +13,8 @@ import { createHash, randomBytes } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+
+import { EmailValidationService } from '../email-validation/email-validation.service.js';
 
 const INTENT_ROLES: Record<string, string[]> = {
   CLIENT: ['CLIENT'],
@@ -24,6 +28,7 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly jwt: JwtService,
     private readonly config: ConfigService,
+    private readonly emailValidator: EmailValidationService,
   ) {}
 
   private sha256(value: string): string {
@@ -39,23 +44,48 @@ export class AuthService {
   }
 
   async register(dto: RegisterDto) {
-    const existing = await this.prisma.users.findUnique({
-      where: { email: dto.email },
-    });
-    if (existing) throw new ConflictException('El correo ya está registrado');
+    const email = dto.email.trim().toLowerCase();
 
+    // 1. Comprobar si el correo ya existe
+    const existing = await this.prisma.users.findUnique({
+      where: { email },
+    });
+
+    if (existing) {
+      throw new ConflictException('El correo ya está registrado');
+    }
+
+    // 2. Validar correo mediante DeBounce
+    const validation = await this.emailValidator.validate(email);
+
+    if (!validation.isValid) {
+      throw new BadRequestException({
+        message: 'El correo electrónico no es válido o no es aceptado.',
+        status: validation.status,
+        reason: validation.reason,
+        suggestion: validation.suggestion,
+      });
+    }
+
+    // 3. Encriptar contraseña
     const passwordHash = await bcrypt.hash(dto.password, 12);
+
     const roleNames = INTENT_ROLES[dto.intent];
 
+    // 4. Crear usuario y asignar roles
     const user = await this.prisma.$transaction(async (tx) => {
       const created = await tx.users.create({
         data: {
           name: dto.name,
           last_name: dto.lastName,
-          email: dto.email,
+          email,
           password_hash: passwordHash,
           phone: dto.phone ?? null,
           status: 'PENDING',
+
+          email_validation_status: validation.status,
+          email_validation_reason: validation.reason,
+          email_validated_at: new Date(),
         },
       });
 
@@ -63,14 +93,23 @@ export class AuthService {
         where: { name_role: { in: roleNames } },
       });
 
+      if (roles.length !== roleNames.length) {
+        throw new Error('No se encontraron todos los roles solicitados');
+      }
+
       await tx.user_roles.createMany({
-        data: roles.map((r) => ({ user_id: created.id, role_id: r.id })),
+        data: roles.map((r) => ({
+          user_id: created.id,
+          role_id: r.id,
+        })),
       });
 
       return created;
     });
 
+    // 5. Generar tokens
     const roles = await this.getRolesForUser(user.id);
+
     const tokens = await this.issueTokens(user.id, user.email, roles);
 
     return {
@@ -81,6 +120,8 @@ export class AuthService {
         email: user.email,
         phone: user.phone,
         status: user.status,
+        emailValidationStatus: user.email_validation_status,
+        emailValidatedAt: user.email_validated_at,
         roles,
       },
       ...tokens,
@@ -88,9 +129,12 @@ export class AuthService {
   }
 
   async login(dto: LoginDto) {
+    const email = dto.email.trim().toLowerCase();
+
     const user = await this.prisma.users.findUnique({
-      where: { email: dto.email },
+      where: { email },
     });
+
     if (!user) throw new UnauthorizedException('Credenciales inválidas');
 
     const valid = await bcrypt.compare(dto.password, user.password_hash);

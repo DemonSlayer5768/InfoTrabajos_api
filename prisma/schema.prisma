@@ -230,6 +230,9 @@ model users {
   status                                     users_status                @default(PENDING)
   created_at                                 DateTime?                   @default(now()) @db.Timestamp(0)
   updated_at                                 DateTime?                   @default(now()) @db.Timestamp(0)
+  email_validation_status                    String                      @default("PENDING") @db.VarChar(30)
+  email_validation_reason                    String?                     @db.VarChar(100)
+  email_validated_at                         DateTime?                   @db.DateTime(0)
   addresses                                  addresses[]
   client_profiles                            client_profiles?
   email_verification_tokens                  email_verification_tokens[]

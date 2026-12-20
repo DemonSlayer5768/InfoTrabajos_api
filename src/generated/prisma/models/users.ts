@@ -46,6 +46,9 @@ export type UsersMinAggregateOutputType = {
   status: $Enums.users_status | null
   created_at: Date | null
   updated_at: Date | null
+  email_validation_status: string | null
+  email_validation_reason: string | null
+  email_validated_at: Date | null
 }
 
 export type UsersMaxAggregateOutputType = {
@@ -60,6 +63,9 @@ export type UsersMaxAggregateOutputType = {
   status: $Enums.users_status | null
   created_at: Date | null
   updated_at: Date | null
+  email_validation_status: string | null
+  email_validation_reason: string | null
+  email_validated_at: Date | null
 }
 
 export type UsersCountAggregateOutputType = {
@@ -74,6 +80,9 @@ export type UsersCountAggregateOutputType = {
   status: number
   created_at: number
   updated_at: number
+  email_validation_status: number
+  email_validation_reason: number
+  email_validated_at: number
   _all: number
 }
 
@@ -98,6 +107,9 @@ export type UsersMinAggregateInputType = {
   status?: true
   created_at?: true
   updated_at?: true
+  email_validation_status?: true
+  email_validation_reason?: true
+  email_validated_at?: true
 }
 
 export type UsersMaxAggregateInputType = {
@@ -112,6 +124,9 @@ export type UsersMaxAggregateInputType = {
   status?: true
   created_at?: true
   updated_at?: true
+  email_validation_status?: true
+  email_validation_reason?: true
+  email_validated_at?: true
 }
 
 export type UsersCountAggregateInputType = {
@@ -126,6 +141,9 @@ export type UsersCountAggregateInputType = {
   status?: true
   created_at?: true
   updated_at?: true
+  email_validation_status?: true
+  email_validation_reason?: true
+  email_validated_at?: true
   _all?: true
 }
 
@@ -227,6 +245,9 @@ export type UsersGroupByOutputType = {
   status: $Enums.users_status
   created_at: Date | null
   updated_at: Date | null
+  email_validation_status: string
+  email_validation_reason: string | null
+  email_validated_at: Date | null
   _count: UsersCountAggregateOutputType | null
   _avg: UsersAvgAggregateOutputType | null
   _sum: UsersSumAggregateOutputType | null
@@ -264,6 +285,9 @@ export type usersWhereInput = {
   status?: Prisma.Enumusers_statusFilter<"users"> | $Enums.users_status
   created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  email_validation_status?: Prisma.StringFilter<"users"> | string
+  email_validation_reason?: Prisma.StringNullableFilter<"users"> | string | null
+  email_validated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   addresses?: Prisma.AddressesListRelationFilter
   client_profiles?: Prisma.XOR<Prisma.Client_profilesNullableScalarRelationFilter, Prisma.client_profilesWhereInput> | null
   email_verification_tokens?: Prisma.Email_verification_tokensListRelationFilter
@@ -292,6 +316,9 @@ export type usersOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  email_validation_status?: Prisma.SortOrder
+  email_validation_reason?: Prisma.SortOrderInput | Prisma.SortOrder
+  email_validated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   addresses?: Prisma.addressesOrderByRelationAggregateInput
   client_profiles?: Prisma.client_profilesOrderByWithRelationInput
   email_verification_tokens?: Prisma.email_verification_tokensOrderByRelationAggregateInput
@@ -324,6 +351,9 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.Enumusers_statusFilter<"users"> | $Enums.users_status
   created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  email_validation_status?: Prisma.StringFilter<"users"> | string
+  email_validation_reason?: Prisma.StringNullableFilter<"users"> | string | null
+  email_validated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   addresses?: Prisma.AddressesListRelationFilter
   client_profiles?: Prisma.XOR<Prisma.Client_profilesNullableScalarRelationFilter, Prisma.client_profilesWhereInput> | null
   email_verification_tokens?: Prisma.Email_verification_tokensListRelationFilter
@@ -352,6 +382,9 @@ export type usersOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  email_validation_status?: Prisma.SortOrder
+  email_validation_reason?: Prisma.SortOrderInput | Prisma.SortOrder
+  email_validated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.usersCountOrderByAggregateInput
   _avg?: Prisma.usersAvgOrderByAggregateInput
   _max?: Prisma.usersMaxOrderByAggregateInput
@@ -374,6 +407,9 @@ export type usersScalarWhereWithAggregatesInput = {
   status?: Prisma.Enumusers_statusWithAggregatesFilter<"users"> | $Enums.users_status
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
+  email_validation_status?: Prisma.StringWithAggregatesFilter<"users"> | string
+  email_validation_reason?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
+  email_validated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
 }
 
 export type usersCreateInput = {
@@ -388,6 +424,9 @@ export type usersCreateInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
@@ -416,6 +455,9 @@ export type usersUncheckedCreateInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
@@ -444,6 +486,9 @@ export type usersUpdateInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
@@ -472,6 +517,9 @@ export type usersUncheckedUpdateInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
@@ -500,6 +548,9 @@ export type usersCreateManyInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
 }
 
 export type usersUpdateManyMutationInput = {
@@ -514,6 +565,9 @@ export type usersUpdateManyMutationInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type usersUncheckedUpdateManyInput = {
@@ -528,6 +582,9 @@ export type usersUncheckedUpdateManyInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UsersScalarRelationFilter = {
@@ -553,6 +610,9 @@ export type usersCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  email_validation_status?: Prisma.SortOrder
+  email_validation_reason?: Prisma.SortOrder
+  email_validated_at?: Prisma.SortOrder
 }
 
 export type usersAvgOrderByAggregateInput = {
@@ -571,6 +631,9 @@ export type usersMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  email_validation_status?: Prisma.SortOrder
+  email_validation_reason?: Prisma.SortOrder
+  email_validated_at?: Prisma.SortOrder
 }
 
 export type usersMinOrderByAggregateInput = {
@@ -585,6 +648,9 @@ export type usersMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  email_validation_status?: Prisma.SortOrder
+  email_validation_reason?: Prisma.SortOrder
+  email_validated_at?: Prisma.SortOrder
 }
 
 export type usersSumOrderByAggregateInput = {
@@ -803,6 +869,9 @@ export type usersCreateWithoutAddressesInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
   job_requests_job_requests_client_idTousers?: Prisma.job_requestsCreateNestedManyWithoutUsers_job_requests_client_idTousersInput
@@ -830,6 +899,9 @@ export type usersUncheckedCreateWithoutAddressesInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
   job_requests_job_requests_client_idTousers?: Prisma.job_requestsUncheckedCreateNestedManyWithoutUsers_job_requests_client_idTousersInput
@@ -873,6 +945,9 @@ export type usersUpdateWithoutAddressesInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
   job_requests_job_requests_client_idTousers?: Prisma.job_requestsUpdateManyWithoutUsers_job_requests_client_idTousersNestedInput
@@ -900,6 +975,9 @@ export type usersUncheckedUpdateWithoutAddressesInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
   job_requests_job_requests_client_idTousers?: Prisma.job_requestsUncheckedUpdateManyWithoutUsers_job_requests_client_idTousersNestedInput
@@ -927,6 +1005,9 @@ export type usersCreateWithoutClient_profilesInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
   job_requests_job_requests_client_idTousers?: Prisma.job_requestsCreateNestedManyWithoutUsers_job_requests_client_idTousersInput
@@ -954,6 +1035,9 @@ export type usersUncheckedCreateWithoutClient_profilesInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
   job_requests_job_requests_client_idTousers?: Prisma.job_requestsUncheckedCreateNestedManyWithoutUsers_job_requests_client_idTousersInput
@@ -997,6 +1081,9 @@ export type usersUpdateWithoutClient_profilesInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
   job_requests_job_requests_client_idTousers?: Prisma.job_requestsUpdateManyWithoutUsers_job_requests_client_idTousersNestedInput
@@ -1024,6 +1111,9 @@ export type usersUncheckedUpdateWithoutClient_profilesInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
   job_requests_job_requests_client_idTousers?: Prisma.job_requestsUncheckedUpdateManyWithoutUsers_job_requests_client_idTousersNestedInput
@@ -1051,6 +1141,9 @@ export type usersCreateWithoutEmail_verification_tokensInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   job_requests_job_requests_client_idTousers?: Prisma.job_requestsCreateNestedManyWithoutUsers_job_requests_client_idTousersInput
@@ -1078,6 +1171,9 @@ export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   job_requests_job_requests_client_idTousers?: Prisma.job_requestsUncheckedCreateNestedManyWithoutUsers_job_requests_client_idTousersInput
@@ -1121,6 +1217,9 @@ export type usersUpdateWithoutEmail_verification_tokensInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   job_requests_job_requests_client_idTousers?: Prisma.job_requestsUpdateManyWithoutUsers_job_requests_client_idTousersNestedInput
@@ -1148,6 +1247,9 @@ export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   job_requests_job_requests_client_idTousers?: Prisma.job_requestsUncheckedUpdateManyWithoutUsers_job_requests_client_idTousersNestedInput
@@ -1175,6 +1277,9 @@ export type usersCreateWithoutJob_requests_job_requests_client_idTousersInput = 
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
@@ -1202,6 +1307,9 @@ export type usersUncheckedCreateWithoutJob_requests_job_requests_client_idTouser
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
@@ -1234,6 +1342,9 @@ export type usersCreateWithoutJob_requests_job_requests_worker_idTousersInput = 
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
@@ -1261,6 +1372,9 @@ export type usersUncheckedCreateWithoutJob_requests_job_requests_worker_idTouser
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
@@ -1304,6 +1418,9 @@ export type usersUpdateWithoutJob_requests_job_requests_client_idTousersInput = 
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
@@ -1331,6 +1448,9 @@ export type usersUncheckedUpdateWithoutJob_requests_job_requests_client_idTouser
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
@@ -1369,6 +1489,9 @@ export type usersUpdateWithoutJob_requests_job_requests_worker_idTousersInput = 
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
@@ -1396,6 +1519,9 @@ export type usersUncheckedUpdateWithoutJob_requests_job_requests_worker_idTouser
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
@@ -1423,6 +1549,9 @@ export type usersCreateWithoutMessagesInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
@@ -1450,6 +1579,9 @@ export type usersUncheckedCreateWithoutMessagesInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
@@ -1493,6 +1625,9 @@ export type usersUpdateWithoutMessagesInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
@@ -1520,6 +1655,9 @@ export type usersUncheckedUpdateWithoutMessagesInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
@@ -1547,6 +1685,9 @@ export type usersCreateWithoutNotificationsInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
@@ -1574,6 +1715,9 @@ export type usersUncheckedCreateWithoutNotificationsInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
@@ -1617,6 +1761,9 @@ export type usersUpdateWithoutNotificationsInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
@@ -1644,6 +1791,9 @@ export type usersUncheckedUpdateWithoutNotificationsInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
@@ -1671,6 +1821,9 @@ export type usersCreateWithoutPassword_reset_tokensInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
@@ -1698,6 +1851,9 @@ export type usersUncheckedCreateWithoutPassword_reset_tokensInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
@@ -1741,6 +1897,9 @@ export type usersUpdateWithoutPassword_reset_tokensInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
@@ -1768,6 +1927,9 @@ export type usersUncheckedUpdateWithoutPassword_reset_tokensInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
@@ -1795,6 +1957,9 @@ export type usersCreateWithoutRefresh_tokensInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
@@ -1822,6 +1987,9 @@ export type usersUncheckedCreateWithoutRefresh_tokensInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
@@ -1865,6 +2033,9 @@ export type usersUpdateWithoutRefresh_tokensInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
@@ -1892,6 +2063,9 @@ export type usersUncheckedUpdateWithoutRefresh_tokensInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
@@ -1919,6 +2093,9 @@ export type usersCreateWithoutReviews_reviews_client_idTousersInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
@@ -1946,6 +2123,9 @@ export type usersUncheckedCreateWithoutReviews_reviews_client_idTousersInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
@@ -1978,6 +2158,9 @@ export type usersCreateWithoutReviews_reviews_worker_idTousersInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
@@ -2005,6 +2188,9 @@ export type usersUncheckedCreateWithoutReviews_reviews_worker_idTousersInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
@@ -2048,6 +2234,9 @@ export type usersUpdateWithoutReviews_reviews_client_idTousersInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
@@ -2075,6 +2264,9 @@ export type usersUncheckedUpdateWithoutReviews_reviews_client_idTousersInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
@@ -2113,6 +2305,9 @@ export type usersUpdateWithoutReviews_reviews_worker_idTousersInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
@@ -2140,6 +2335,9 @@ export type usersUncheckedUpdateWithoutReviews_reviews_worker_idTousersInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
@@ -2167,6 +2365,9 @@ export type usersCreateWithoutServicesInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
@@ -2194,6 +2395,9 @@ export type usersUncheckedCreateWithoutServicesInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
@@ -2237,6 +2441,9 @@ export type usersUpdateWithoutServicesInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
@@ -2264,6 +2471,9 @@ export type usersUncheckedUpdateWithoutServicesInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
@@ -2291,6 +2501,9 @@ export type usersCreateWithoutUser_rolesInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
@@ -2318,6 +2531,9 @@ export type usersUncheckedCreateWithoutUser_rolesInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
@@ -2361,6 +2577,9 @@ export type usersUpdateWithoutUser_rolesInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
@@ -2388,6 +2607,9 @@ export type usersUncheckedUpdateWithoutUser_rolesInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
@@ -2415,6 +2637,9 @@ export type usersCreateWithoutWorker_profilesInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
@@ -2442,6 +2667,9 @@ export type usersUncheckedCreateWithoutWorker_profilesInput = {
   status?: $Enums.users_status
   created_at?: Date | string | null
   updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
@@ -2485,6 +2713,9 @@ export type usersUpdateWithoutWorker_profilesInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
@@ -2512,6 +2743,9 @@ export type usersUncheckedUpdateWithoutWorker_profilesInput = {
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
   email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
@@ -2669,6 +2903,9 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
+  email_validation_status?: boolean
+  email_validation_reason?: boolean
+  email_validated_at?: boolean
   addresses?: boolean | Prisma.users$addressesArgs<ExtArgs>
   client_profiles?: boolean | Prisma.users$client_profilesArgs<ExtArgs>
   email_verification_tokens?: boolean | Prisma.users$email_verification_tokensArgs<ExtArgs>
@@ -2700,9 +2937,12 @@ export type usersSelectScalar = {
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
+  email_validation_status?: boolean
+  email_validation_reason?: boolean
+  email_validated_at?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "last_name" | "email" | "password_hash" | "phone" | "profile_image" | "email_verified_at" | "status" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "last_name" | "email" | "password_hash" | "phone" | "profile_image" | "email_verified_at" | "status" | "created_at" | "updated_at" | "email_validation_status" | "email_validation_reason" | "email_validated_at", ExtArgs["result"]["users"]>
 export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   addresses?: boolean | Prisma.users$addressesArgs<ExtArgs>
   client_profiles?: boolean | Prisma.users$client_profilesArgs<ExtArgs>
@@ -2751,6 +2991,9 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     status: $Enums.users_status
     created_at: Date | null
     updated_at: Date | null
+    email_validation_status: string
+    email_validation_reason: string | null
+    email_validated_at: Date | null
   }, ExtArgs["result"]["users"]>
   composites: {}
 }
@@ -3145,6 +3388,9 @@ export interface usersFieldRefs {
   readonly status: Prisma.FieldRef<"users", 'users_status'>
   readonly created_at: Prisma.FieldRef<"users", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"users", 'DateTime'>
+  readonly email_validation_status: Prisma.FieldRef<"users", 'String'>
+  readonly email_validation_reason: Prisma.FieldRef<"users", 'String'>
+  readonly email_validated_at: Prisma.FieldRef<"users", 'DateTime'>
 }
     
 
