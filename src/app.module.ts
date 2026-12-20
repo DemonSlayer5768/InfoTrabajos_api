@@ -11,6 +11,7 @@ import { RolesGuard } from './common/guards/roles.guard.js';
 import { UsersModule } from './users/user.module.js';
 import { WorkersModule } from './workers/workers.module.js';
 import { EmailValidationModule } from './email-validation/email-validation.module.js';
+import { EmailModule } from './email/email.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -28,6 +29,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     UsersModule,
     WorkersModule,
     EmailValidationModule,
+    EmailModule,
   ],
   controllers: [AppController],
   providers: [

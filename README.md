@@ -1,126 +1,201 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# InfoTrabajos API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API REST de InfoTrabajos, construida con NestJS, TypeScript y Prisma. Proporciona registro e inicio de sesión, perfiles de usuarios y trabajadores, validación de correo y envío de correo mediante Gmail.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Tecnologías
 
-## Description
+- Node.js, TypeScript y NestJS 12 (ESM).
+- MySQL/MariaDB mediante Prisma ORM 7 y `@prisma/adapter-mariadb`.
+- JWT Bearer para autenticación, bcrypt para contraseñas y guards globales de roles.
+- Gmail API para la integración de correo.
+- DeBounce para validación externa de direcciones de correo.
+- NestJS Observe para observabilidad en producción.
+- Vitest para pruebas unitarias y E2E.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Requisitos
 
-## Project setup
+- Node.js compatible con las versiones de NestJS y Prisma del proyecto.
+- MySQL o MariaDB accesible desde la aplicación.
+- npm.
+
+## Instalación y configuración
+
+Instala las dependencias:
 
 ```bash
-$ npm install
+npm ci
 ```
 
-## Compile and run the project
+Crea un archivo `.env` en la raíz a partir de este ejemplo. Sustituye los marcadores localmente; **no guardes ni compartas credenciales reales en Git**.
+
+```dotenv
+PORT=3000
+FRONTEND_URL="http://localhost:5173"
+DATABASE_URL="mysql://USUARIO:CONTRASENA@localhost:3306/infotrabajos_db"
+
+JWT_ACCESS_SECRET="reemplazar-con-un-secreto-aleatorio-de-al-menos-32-bytes"
+JWT_ACCESS_EXPIRES_IN=15m
+JWT_REFRESH_EXPIRES_IN=7d
+
+# true consulta DeBounce; false usa el resultado simulado indicado abajo.
+DEBOUNCE_ENABLED=false
+DEBOUNCE_MOCK_RESULT="Safe to Send"
+DEBOUNCE_API_KEY=""
+
+GMAIL_CLIENT_ID=""
+GMAIL_CLIENT_SECRET=""
+GMAIL_REDIRECT_URI="http://localhost:3000/api/email/google/callback"
+GMAIL_REFRESH_TOKEN=""
+GMAIL_SENDER=""
+
+OBSERVE_APP_KEY=""
+OBSERVE_APP_SECRET=""
+```
+
+`DEBOUNCE_MOCK_RESULT` acepta `Safe to Send`, `Risky`, `Invalid` o `Unknown`. Con `DEBOUNCE_ENABLED=false`, el registro no consulta el servicio externo y utiliza ese resultado simulado; el valor predeterminado del código es `Safe to Send`. Configura `DEBOUNCE_ENABLED=true` y una clave válida para validar con DeBounce.
+
+El `GMAIL_REDIRECT_URI` debe coincidir exactamente con el URI autorizado en la configuración OAuth de Google. El endpoint de callback actual es `/api/email/google/callback`.
+
+El módulo de Observe se activa únicamente cuando `NODE_ENV=production`. Puedes configurar Observe con `npx @nestjs/observe link` en desarrollo o proporcionar `OBSERVE_APP_KEY` y `OBSERVE_APP_SECRET` desde el entorno de despliegue. No incluyas esas claves en el repositorio.
+
+## Ejecución
 
 ```bash
-# development
-$ npm run start
+# Inicio normal
+npm start
 
-# watch mode
-$ npm run start:dev
+# Desarrollo con recarga automática
+npm run start:dev
 
-# production mode
-$ npm run start:prod
+# Compilar
+npm run build
+
+# Ejecutar la versión compilada
+npm run start:prod
 ```
 
-## Run tests
+La API escucha en `PORT` o, si no está definido, en el puerto `3000`. Las rutas de la aplicación usan el prefijo `/api`; por ejemplo, `GET /api`.
+
+`npm start` y los comandos de desarrollo cargan `.env` mediante Nest CLI. `npm run start:prod` ejecuta `node dist/main` y espera que las variables estén disponibles en el entorno del proceso o del proveedor de despliegue.
+
+## Endpoints
+
+Salvo donde se indique **público**, las rutas requieren:
+
+```http
+Authorization: Bearer <accessToken>
+```
+
+### Autenticación
+
+| Método | Ruta | Acceso | Descripción |
+|---|---|---|---|
+| `POST` | `/api/auth/register` | Público | Registra un usuario y asigna los roles solicitados. |
+| `POST` | `/api/auth/login` | Público | Inicia sesión y entrega tokens. |
+| `POST` | `/api/auth/refresh` | Público | Rota el refresh token y entrega nuevos tokens. |
+| `POST` | `/api/auth/logout` | Público | Revoca el refresh token recibido. |
+
+Ejemplo de registro:
+
+```json
+{
+  "name": "Ana",
+  "lastName": "Pérez",
+  "email": "ana@example.com",
+  "password": "una-contrasena-segura",
+  "intent": "CLIENT",
+  "phone": "+521234567890"
+}
+```
+
+`intent` acepta `CLIENT`, `WORKER` o `BOTH`. `phone` es opcional. Los endpoints de inicio de sesión, renovación y cierre de sesión reciben un JSON con `email` y `password`, o `refreshToken`, según corresponda.
+
+### Usuarios y roles
+
+| Método | Ruta | Acceso |
+|---|---|---|
+| `GET` | `/api/users/me` | Autenticado |
+| `POST` | `/api/users/me/roles` | Autenticado |
+| `GET` | `/api/users/worker-only` | Rol `WORKER` |
+| `GET` | `/api/users/client-only` | Rol `CLIENT` |
+
+`POST /api/users/me/roles` recibe `{ "role": "CLIENT" }` o `{ "role": "WORKER" }`.
+
+### Perfil de trabajador
+
+Las rutas requieren autenticación y el rol `WORKER`.
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| `GET` | `/api/workers/me/profile` | Obtiene el perfil del trabajador actual. |
+| `PUT` | `/api/workers/me/profile` | Crea o actualiza el perfil del trabajador actual. |
+
+El cuerpo de actualización acepta `description`, `experienceYears`, `occupation` y `availability`. La disponibilidad puede ser `AVAILABLE`, `BUSY` o `UNAVAILABLE`.
+
+### Correo de Google
+
+| Método | Ruta | Acceso | Descripción |
+|---|---|---|---|
+| `GET` | `/api/email/google` | Público | Genera la URL de autorización OAuth de Google. |
+| `GET` | `/api/email/google/callback` | Público | Procesa la respuesta OAuth. |
+| `POST` | `/api/email/google/test-send` | Autenticado | Envía un mensaje de prueba a `GMAIL_SENDER`. |
+
+**Importante:** el callback devuelve el refresh token de Google cuando la autorización tiene éxito. Trátalo como una credencial: no lo publiques, registres en logs ni compartas en capturas. Protege el proceso de configuración de Gmail y guarda el token únicamente en el entorno seguro del servidor.
+
+## Organización del código
+
+```text
+src/
+  auth/              Registro, login, refresh y estrategia JWT
+  common/            Decoradores y guards globales de autenticación/roles
+  email/             OAuth y envío mediante Gmail API
+  email-validation/  Validación de correo con modo simulado o DeBounce
+  lib/               Cliente HTTP de DeBounce
+  prisma/            Módulo y servicio de Prisma
+  users/             Perfil del usuario y asignación de roles
+  workers/           Perfil de trabajador
+  generated/prisma/  Prisma Client generado
+  app.module.ts      Módulo raíz
+  main.ts            Bootstrap, CORS, validación y prefijo HTTP
+prisma/
+  schema.prisma      Modelos y relaciones de la base de datos
+```
+
+El guard JWT es global: las rutas son privadas por defecto y se marcan públicas con `@Public()`. El guard de roles aplica los metadatos de `@Roles(...)`. La validación global de entrada usa `class-validator`, elimina propiedades no declaradas y rechaza cuerpos con propiedades adicionales.
+
+## Prisma y base de datos
+
+El esquema está en `prisma/schema.prisma`; Prisma Client se genera en `src/generated/prisma`.
 
 ```bash
-# unit tests
-$ npm run test
+# Revisar el esquema
+npx prisma validate
+npx prisma format --check
 
-# e2e tests
-$ npm run test:e2e
+# Regenerar Prisma Client después de cambiar el esquema
+npx prisma generate
 
-# test coverage
-$ npm run test:cov
+# Consultar estado de migraciones
+npx prisma migrate status
 ```
 
-## Deployment
+**Estado actual:** el esquema valida, pero el repositorio no contiene migraciones en `prisma/migrations` y Prisma Migrate informa que la base de datos no está administrada por migraciones. Antes de desplegar cambios de esquema, determina si la base ya tiene datos y prepara una migración inicial o una línea base apropiada. No ejecutes comandos que reinicien o borren datos como una forma de inicializar una base existente.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## Pruebas y calidad
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm run build
+npm run lint
+npm test
+npm run test:e2e
+npm run test:cov
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## Consideraciones para despliegue
 
-## Observability
-
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-This project is already instrumented. To connect it, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
-
-```bash
-$ npx @nestjs/observe link
-```
-
-It writes the app key and secret into `.env` and makes every `nest start` script (`start`, `start:dev`, `start:debug`) load it. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
-
-Or do it by hand: create an application and an API key at [observe.nestjs.com](https://observe.nestjs.com), and set the pair as `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment the app runs in.
-
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- Configura las variables secretas en el gestor de secretos del entorno y mantén `.env` fuera de Git.
+- En producción, configura `DEBOUNCE_ENABLED=true` si el registro debe validar con DeBounce; el modo simulado no comprueba que la dirección pueda recibir correo.
+- CORS está limitado actualmente a `http://localhost:5173` en `src/main.ts`. Actualiza el origen permitido antes de conectar un frontend desplegado. Aunque `FRONTEND_URL` puede estar en `.env`, el código actual no lo utiliza para configurar CORS.
+- El registro establece el estado del usuario en `PENDING` y actualmente entrega tokens; la estrategia JWT bloquea usuarios `SUSPENDED` e `INACTIVE`, pero no `PENDING`. Si el producto requiere verificación de propiedad del correo, completa ese flujo y restringe las cuentas pendientes antes de producción.
+- Configura y aplica migraciones como paso de despliegue una vez que exista una estrategia de migración para la base actual.
+- NestJS Observe se habilita con `NODE_ENV=production` y credenciales configuradas.
