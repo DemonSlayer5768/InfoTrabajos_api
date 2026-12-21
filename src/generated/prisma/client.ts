@@ -62,6 +62,11 @@ export type client_profiles = Prisma.client_profilesModel
  */
 export type conversations = Prisma.conversationsModel
 /**
+ * Model email_templates
+ * 
+ */
+export type email_templates = Prisma.email_templatesModel
+/**
  * Model email_verification_tokens
  * 
  */

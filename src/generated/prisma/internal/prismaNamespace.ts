@@ -401,6 +401,7 @@ export const ModelName = {
   categories: 'categories',
   client_profiles: 'client_profiles',
   conversations: 'conversations',
+  email_templates: 'email_templates',
   email_verification_tokens: 'email_verification_tokens',
   job_requests: 'job_requests',
   messages: 'messages',
@@ -429,7 +430,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "addresses" | "categories" | "client_profiles" | "conversations" | "email_verification_tokens" | "job_requests" | "messages" | "notifications" | "password_reset_tokens" | "refresh_tokens" | "reviews" | "roles" | "service_images" | "services" | "user_roles" | "users" | "worker_profiles"
+    modelProps: "addresses" | "categories" | "client_profiles" | "conversations" | "email_templates" | "email_verification_tokens" | "job_requests" | "messages" | "notifications" | "password_reset_tokens" | "refresh_tokens" | "reviews" | "roles" | "service_images" | "services" | "user_roles" | "users" | "worker_profiles"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -694,6 +695,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.conversationsCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ConversationsCountAggregateOutputType> | number
+        }
+      }
+    }
+    email_templates: {
+      payload: Prisma.$email_templatesPayload<ExtArgs>
+      fields: Prisma.email_templatesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.email_templatesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$email_templatesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.email_templatesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$email_templatesPayload>
+        }
+        findFirst: {
+          args: Prisma.email_templatesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$email_templatesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.email_templatesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$email_templatesPayload>
+        }
+        findMany: {
+          args: Prisma.email_templatesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$email_templatesPayload>[]
+        }
+        create: {
+          args: Prisma.email_templatesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$email_templatesPayload>
+        }
+        createMany: {
+          args: Prisma.email_templatesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.email_templatesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$email_templatesPayload>
+        }
+        update: {
+          args: Prisma.email_templatesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$email_templatesPayload>
+        }
+        deleteMany: {
+          args: Prisma.email_templatesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.email_templatesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.email_templatesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$email_templatesPayload>
+        }
+        aggregate: {
+          args: Prisma.Email_templatesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEmail_templates>
+        }
+        groupBy: {
+          args: Prisma.email_templatesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Email_templatesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.email_templatesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Email_templatesCountAggregateOutputType> | number
         }
       }
     }
@@ -1647,6 +1714,24 @@ export const ConversationsScalarFieldEnum = {
 export type ConversationsScalarFieldEnum = (typeof ConversationsScalarFieldEnum)[keyof typeof ConversationsScalarFieldEnum]
 
 
+export const Email_templatesScalarFieldEnum = {
+  id: 'id',
+  template_key: 'template_key',
+  name: 'name',
+  subject: 'subject',
+  html_body: 'html_body',
+  text_body: 'text_body',
+  variables: 'variables',
+  locale: 'locale',
+  is_active: 'is_active',
+  version: 'version',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Email_templatesScalarFieldEnum = (typeof Email_templatesScalarFieldEnum)[keyof typeof Email_templatesScalarFieldEnum]
+
+
 export const Email_verification_tokensScalarFieldEnum = {
   id: 'id',
   user_id: 'user_id',
@@ -1830,6 +1915,14 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const NullsOrder = {
   first: 'first',
   last: 'last'
@@ -1861,6 +1954,35 @@ export const categoriesOrderByRelevanceFieldEnum = {
 } as const
 
 export type categoriesOrderByRelevanceFieldEnum = (typeof categoriesOrderByRelevanceFieldEnum)[keyof typeof categoriesOrderByRelevanceFieldEnum]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const email_templatesOrderByRelevanceFieldEnum = {
+  template_key: 'template_key',
+  name: 'name',
+  subject: 'subject',
+  html_body: 'html_body',
+  text_body: 'text_body',
+  locale: 'locale'
+} as const
+
+export type email_templatesOrderByRelevanceFieldEnum = (typeof email_templatesOrderByRelevanceFieldEnum)[keyof typeof email_templatesOrderByRelevanceFieldEnum]
 
 
 export const email_verification_tokensOrderByRelevanceFieldEnum = {
@@ -2003,9 +2125,16 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
 
 
 /**
- * Reference to a field of type 'job_requests_status'
+ * Reference to a field of type 'Json'
  */
-export type Enumjob_requests_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'job_requests_status'>
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2013,6 +2142,13 @@ export type Enumjob_requests_statusFieldRefInput<$PrismaModel> = FieldRefInputTy
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'job_requests_status'
+ */
+export type Enumjob_requests_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'job_requests_status'>
     
 
 
@@ -2205,6 +2341,7 @@ export type GlobalOmitConfig = {
   categories?: Prisma.categoriesOmit
   client_profiles?: Prisma.client_profilesOmit
   conversations?: Prisma.conversationsOmit
+  email_templates?: Prisma.email_templatesOmit
   email_verification_tokens?: Prisma.email_verification_tokensOmit
   job_requests?: Prisma.job_requestsOmit
   messages?: Prisma.messagesOmit

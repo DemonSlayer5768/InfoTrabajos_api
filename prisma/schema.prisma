@@ -61,6 +61,28 @@ model conversations {
   messages       messages[]
 }
 
+model email_templates {
+  id           BigInt @id @default(autoincrement()) @db.UnsignedBigInt
+  template_key String @db.VarChar(100)
+  name         String @db.VarChar(150)
+  subject      String @db.VarChar(255)
+
+  html_body String  @db.LongText
+  text_body String? @db.LongText
+
+  variables Json?
+
+  locale    String  @default("es-MX") @db.VarChar(10)
+  is_active Boolean @default(true)
+  version   Int     @default(1) @db.UnsignedInt
+
+  created_at DateTime @default(now()) @db.DateTime(0)
+  updated_at DateTime @updatedAt @db.DateTime(0)
+
+  @@unique([template_key, locale], map: "uk_email_templates_key_locale")
+  @@index([is_active], map: "idx_email_templates_active")
+}
+
 model email_verification_tokens {
   id         BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
   user_id    BigInt    @db.UnsignedBigInt

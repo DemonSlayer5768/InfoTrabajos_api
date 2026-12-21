@@ -477,14 +477,6 @@ export type reviewsUncheckedUpdateOneWithoutJob_requestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.reviewsUpdateToOneWithWhereWithoutJob_requestsInput, Prisma.reviewsUpdateWithoutJob_requestsInput>, Prisma.reviewsUncheckedUpdateWithoutJob_requestsInput>
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput = {
   create?: Prisma.XOR<Prisma.reviewsCreateWithoutUsers_reviews_client_idTousersInput, Prisma.reviewsUncheckedCreateWithoutUsers_reviews_client_idTousersInput> | Prisma.reviewsCreateWithoutUsers_reviews_client_idTousersInput[] | Prisma.reviewsUncheckedCreateWithoutUsers_reviews_client_idTousersInput[]
   connectOrCreate?: Prisma.reviewsCreateOrConnectWithoutUsers_reviews_client_idTousersInput | Prisma.reviewsCreateOrConnectWithoutUsers_reviews_client_idTousersInput[]

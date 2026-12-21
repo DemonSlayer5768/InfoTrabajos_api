@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
 import { EmailService } from './email.service.js';
+import { EmailTemplateService } from './email-template.service.js';
 
 describe('EmailService', () => {
   let service: EmailService;
@@ -20,6 +21,12 @@ describe('EmailService', () => {
               };
               return values[key];
             },
+          },
+        },
+        {
+          provide: EmailTemplateService,
+          useValue: {
+            render: vi.fn(),
           },
         },
       ],

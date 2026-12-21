@@ -37,19 +37,6 @@ export class AuthService {
     return createHash('sha256').update(value).digest('hex');
   }
 
-  private escapeHtml(value: string): string {
-    return value.replace(/[&<>"']/g, (char) => {
-      const entities: Record<string, string> = {
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;',
-      };
-      return entities[char];
-    });
-  }
-
   private async getRolesForUser(userId: bigint): Promise<string[]> {
     const rows = await this.prisma.user_roles.findMany({
       where: { user_id: userId },
@@ -134,51 +121,21 @@ export class AuthService {
       return created;
     });
 
-    // 5. Enviar correo después de confirmar la transacción.
+    // 5. Construir URL de verificación.
     const frontendUrl = this.config
       .getOrThrow<string>('FRONTEND_URL')
       .replace(/\/$/, '');
 
     const verificationUrl = `${frontendUrl}/verify-email?token=${encodeURIComponent(verificationToken)}`;
 
-    const safeName = this.escapeHtml(user.name);
+    // 6. Enviar correo utilizando la plantilla almacenada en MariaDB.
+    await this.emailService.sendTemplate(user.email, 'EMAIL_VERIFICATION', {
+      name: user.name,
+      verificationUrl,
+      expirationHours: 24,
+    });
 
-    const html = `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 24px; color: #515F7C;">
-        <h2 style="color: #515F7C;">¡Bienvenido a InfoTrabajos, ${safeName}!</h2>
-
-        <p>Gracias por registrarte. Para activar tu cuenta necesitamos confirmar que eres el propietario de esta dirección de correo electrónico.</p>
-
-        <div style="text-align: center; margin: 32px 0;">
-          <a
-            href="${verificationUrl}"
-            style="background-color: #72819B; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; display: inline-block;"
-          >
-            Verificar mi correo
-          </a>
-        </div>
-
-        <p>Este enlace expirará en <strong>24 horas</strong>.</p>
-
-        <p>Si no creaste una cuenta en InfoTrabajos, puedes ignorar este mensaje.</p>
-
-        <hr style="border: 0; border-top: 1px solid #ddd; margin: 24px 0;" />
-
-        <p style="font-size: 12px; color: #888;">
-          Si el botón no funciona, copia y pega este enlace en tu navegador:
-          <br />
-          ${verificationUrl}
-        </p>
-      </div>
-    `;
-
-    await this.emailService.sendEmail(
-      user.email,
-      'Verifica tu correo electrónico - InfoTrabajos',
-      html,
-    );
-
-    // 6. No generar JWT hasta que el correo esté verificado.
+    // 7. No generar JWT hasta que el correo esté verificado.
     return {
       success: true,
       message:
@@ -271,7 +228,8 @@ export class AuthService {
 
     return {
       success: true,
-      message: 'Tu correo electrónico ha sido verificado. Tu cuenta está activa.',
+      message:
+        'Tu correo electrónico ha sido verificado. Tu cuenta está activa.',
       user: {
         id: user.id.toString(),
         name: user.name,

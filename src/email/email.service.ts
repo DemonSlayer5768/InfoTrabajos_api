@@ -4,9 +4,12 @@ import {
   InternalServerErrorException,
   Logger,
 } from '@nestjs/common';
+
 import { ConfigService } from '@nestjs/config';
 import { google } from 'googleapis';
 import { randomBytes } from 'node:crypto';
+
+import { EmailTemplateService } from './email-template.service.js';
 
 @Injectable()
 export class EmailService {
@@ -16,7 +19,10 @@ export class EmailService {
 
   private readonly scopes = ['https://www.googleapis.com/auth/gmail.send'];
 
-  constructor(private readonly config: ConfigService) {
+  constructor(
+    private readonly config: ConfigService,
+    private readonly emailTemplateService: EmailTemplateService,
+  ) {
     this.oauth2Client = new google.auth.OAuth2(
       this.config.getOrThrow<string>('GMAIL_CLIENT_ID'),
       this.config.getOrThrow<string>('GMAIL_CLIENT_SECRET'),
@@ -32,7 +38,6 @@ export class EmailService {
 
     this.states.set(state, Date.now());
 
-    // Elimina estados antiguos.
     for (const [key, createdAt] of this.states.entries()) {
       if (Date.now() - createdAt > 10 * 60 * 1000) {
         this.states.delete(key);
@@ -85,9 +90,33 @@ export class EmailService {
   }
 
   /**
-   * Envía un correo mediante Gmail API.
+   * Convierte texto a Base64 y divide el contenido
+   * en líneas de máximo 76 caracteres.
    */
-  async sendEmail(to: string, subject: string, html: string) {
+  private encodeBase64(content: string): string {
+    return (
+      Buffer.from(content, 'utf-8')
+        .toString('base64')
+        .match(/.{1,76}/g)
+        ?.join('\r\n') ?? ''
+    );
+  }
+
+  /**
+   * Envía un correo mediante Gmail API.
+   * Admite HTML y texto plano opcional.
+   */
+  async sendEmail(
+    to: string,
+    subject: string,
+    html: string,
+    text?: string | null,
+  ) {
+    // Evita inyección de cabeceras MIME.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to) || /[\r\n]/.test(subject)) {
+      throw new BadRequestException('Destinatario o asunto inválido.');
+    }
+
     try {
       const refreshToken = this.config.getOrThrow<string>(
         'GMAIL_REFRESH_TOKEN',
@@ -106,19 +135,43 @@ export class EmailService {
 
       const encodedSubject = Buffer.from(subject, 'utf-8').toString('base64');
 
-      const message = [
-        `From: InfoTrabajos <${sender}>`,
-        `To: ${to}`,
-        `Subject: =?UTF-8?B?${encodedSubject}?=`,
-        'MIME-Version: 1.0',
-        'Content-Type: text/html; charset=UTF-8',
-        'Content-Transfer-Encoding: base64',
-        '',
-        Buffer.from(html, 'utf-8')
-          .toString('base64')
-          .match(/.{1,76}/g)!
-          .join('\r\n'),
-      ].join('\r\n');
+      let message: string;
+
+      if (text) {
+        const boundary = `InfoTrabajos_${randomBytes(16).toString('hex')}`;
+
+        message = [
+          `From: InfoTrabajos <${sender}>`,
+          `To: ${to}`,
+          `Subject: =?UTF-8?B?${encodedSubject}?=`,
+          'MIME-Version: 1.0',
+          `Content-Type: multipart/alternative; boundary="${boundary}"`,
+          '',
+          `--${boundary}`,
+          'Content-Type: text/plain; charset=UTF-8',
+          'Content-Transfer-Encoding: base64',
+          '',
+          this.encodeBase64(text),
+          `--${boundary}`,
+          'Content-Type: text/html; charset=UTF-8',
+          'Content-Transfer-Encoding: base64',
+          '',
+          this.encodeBase64(html),
+          `--${boundary}--`,
+          '',
+        ].join('\r\n');
+      } else {
+        message = [
+          `From: InfoTrabajos <${sender}>`,
+          `To: ${to}`,
+          `Subject: =?UTF-8?B?${encodedSubject}?=`,
+          'MIME-Version: 1.0',
+          'Content-Type: text/html; charset=UTF-8',
+          'Content-Transfer-Encoding: base64',
+          '',
+          this.encodeBase64(html),
+        ].join('\r\n');
+      }
 
       const raw = Buffer.from(message, 'utf-8').toString('base64url');
 
@@ -149,5 +202,23 @@ export class EmailService {
         'No se pudo enviar el correo mediante Gmail API.',
       );
     }
+  }
+
+  /**
+   * Renderiza y envía una plantilla almacenada en MariaDB.
+   */
+  async sendTemplate(
+    to: string,
+    templateKey: string,
+    variables: Record<string, string | number>,
+    locale = 'es-MX',
+  ) {
+    const template = await this.emailTemplateService.render(
+      templateKey,
+      variables,
+      locale,
+    );
+
+    return this.sendEmail(to, template.subject, template.html, template.text);
   }
 }

@@ -55,6 +55,7 @@ export const ModelName = {
   categories: 'categories',
   client_profiles: 'client_profiles',
   conversations: 'conversations',
+  email_templates: 'email_templates',
   email_verification_tokens: 'email_verification_tokens',
   job_requests: 'job_requests',
   messages: 'messages',
@@ -137,6 +138,24 @@ export const ConversationsScalarFieldEnum = {
 } as const
 
 export type ConversationsScalarFieldEnum = (typeof ConversationsScalarFieldEnum)[keyof typeof ConversationsScalarFieldEnum]
+
+
+export const Email_templatesScalarFieldEnum = {
+  id: 'id',
+  template_key: 'template_key',
+  name: 'name',
+  subject: 'subject',
+  html_body: 'html_body',
+  text_body: 'text_body',
+  variables: 'variables',
+  locale: 'locale',
+  is_active: 'is_active',
+  version: 'version',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Email_templatesScalarFieldEnum = (typeof Email_templatesScalarFieldEnum)[keyof typeof Email_templatesScalarFieldEnum]
 
 
 export const Email_verification_tokensScalarFieldEnum = {
@@ -322,6 +341,14 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const NullsOrder = {
   first: 'first',
   last: 'last'
@@ -353,6 +380,35 @@ export const categoriesOrderByRelevanceFieldEnum = {
 } as const
 
 export type categoriesOrderByRelevanceFieldEnum = (typeof categoriesOrderByRelevanceFieldEnum)[keyof typeof categoriesOrderByRelevanceFieldEnum]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const email_templatesOrderByRelevanceFieldEnum = {
+  template_key: 'template_key',
+  name: 'name',
+  subject: 'subject',
+  html_body: 'html_body',
+  text_body: 'text_body',
+  locale: 'locale'
+} as const
+
+export type email_templatesOrderByRelevanceFieldEnum = (typeof email_templatesOrderByRelevanceFieldEnum)[keyof typeof email_templatesOrderByRelevanceFieldEnum]
 
 
 export const email_verification_tokensOrderByRelevanceFieldEnum = {
