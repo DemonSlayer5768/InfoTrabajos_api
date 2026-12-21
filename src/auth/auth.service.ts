@@ -16,6 +16,7 @@ import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
 import { EmailValidationService } from '../email-validation/email-validation.service.js';
 import { EmailService } from '../email/email.service.js';
+import { TurnstileService } from '../common/turnstile/turnstile.service.js';
 
 const INTENT_ROLES: Record<string, string[]> = {
   CLIENT: ['CLIENT'],
@@ -31,6 +32,7 @@ export class AuthService {
     private readonly config: ConfigService,
     private readonly emailValidator: EmailValidationService,
     private readonly emailService: EmailService,
+    private readonly turnstileService: TurnstileService,
   ) {}
 
   private sha256(value: string): string {
@@ -310,6 +312,10 @@ export class AuthService {
   }
 
   async login(dto: LoginDto) {
+    // 1. Validar CAPTCHA antes de consultar la base de datos.
+    await this.turnstileService.validateToken(dto.turnstileToken, 'login');
+
+    // 2. Normalizar correo electrónico.
     const email = dto.email.trim().toLowerCase();
 
     const user = await this.prisma.users.findUnique({

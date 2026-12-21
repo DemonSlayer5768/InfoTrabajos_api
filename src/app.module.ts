@@ -12,6 +12,7 @@ import { UsersModule } from './users/user.module.js';
 import { WorkersModule } from './workers/workers.module.js';
 import { EmailValidationModule } from './email-validation/email-validation.module.js';
 import { EmailModule } from './email/email.module.js';
+import { TurnstileModule } from './common/turnstile/turnstile.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -30,6 +31,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     WorkersModule,
     EmailValidationModule,
     EmailModule,
+    TurnstileModule,
   ],
   controllers: [AppController],
   providers: [

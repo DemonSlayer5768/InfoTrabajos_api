@@ -6,9 +6,13 @@ import { EmailService } from '../email/email.service.js';
 import { EmailValidationService } from '../email-validation/email-validation.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { AuthService } from './auth.service.js';
+import { TurnstileService } from '../common/turnstile/turnstile.service.js';
 
 describe('AuthService email verification', () => {
   let service: AuthService;
+  const turnstileService = {
+    validateToken: vi.fn(),
+  };
 
   const transactionClient = {
     $queryRaw: vi.fn(),
@@ -44,10 +48,16 @@ describe('AuthService email verification', () => {
 
   beforeEach(async () => {
     vi.clearAllMocks();
+    turnstileService.validateToken.mockResolvedValue(undefined);
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         AuthService,
+        {
+          provide: TurnstileService,
+        useValue: turnstileService,
+        },
+
         { provide: PrismaService, useValue: prisma },
         {
           provide: JwtService,
@@ -105,7 +115,9 @@ describe('AuthService email verification', () => {
 
     const result = await service.verifyEmail(token);
 
-    expect(transactionClient.email_verification_tokens.updateMany).toHaveBeenCalledWith(
+    expect(
+      transactionClient.email_verification_tokens.updateMany,
+    ).toHaveBeenCalledWith(
       expect.objectContaining({
         where: expect.objectContaining({
           id: 12n,
@@ -165,7 +177,9 @@ describe('AuthService email verification', () => {
     expect(prisma.users.findUnique).toHaveBeenCalledWith(
       expect.objectContaining({ where: { email: 'ana@example.com' } }),
     );
-    expect(transactionClient.email_verification_tokens.updateMany).toHaveBeenCalledWith({
+    expect(
+      transactionClient.email_verification_tokens.updateMany,
+    ).toHaveBeenCalledWith({
       where: { user_id: 42n, used_at: null },
       data: { used_at: expect.any(Date) },
     });
@@ -173,8 +187,7 @@ describe('AuthService email verification', () => {
       createHash('sha256').update(token).digest('hex'),
     );
     expect(
-      createCall.data.expires_at.getTime() -
-        updateCall.data.used_at.getTime(),
+      createCall.data.expires_at.getTime() - updateCall.data.used_at.getTime(),
     ).toBe(24 * 60 * 60 * 1000);
     expect(token).toMatch(/^[a-f0-9]{64}$/);
     expect(emailService.sendTemplate).toHaveBeenCalledWith(
@@ -214,7 +227,26 @@ describe('AuthService email verification', () => {
 
     await service.resendVerification('ana@example.com');
 
-    expect(transactionClient.email_verification_tokens.create).not.toHaveBeenCalled();
+    expect(
+      transactionClient.email_verification_tokens.create,
+    ).not.toHaveBeenCalled();
     expect(emailService.sendTemplate).not.toHaveBeenCalled();
+  });
+
+  it('validates the Turnstile token before looking up login credentials', async () => {
+    const token = 'turnstile-response';
+    const validationError = new Error('Turnstile verification failed');
+    turnstileService.validateToken.mockRejectedValueOnce(validationError);
+
+    await expect(
+      service.login({
+        email: 'ana@example.com',
+        password: 'password',
+        turnstileToken: token,
+      }),
+    ).rejects.toBe(validationError);
+
+    expect(turnstileService.validateToken).toHaveBeenCalledWith(token, 'login');
+    expect(prisma.users.findUnique).not.toHaveBeenCalled();
   });
 });

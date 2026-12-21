@@ -7,6 +7,7 @@ import { AuthService } from './auth.service.js';
 import { JwtStrategy } from './strategies/jwt.strategy.js';
 import { EmailValidationModule } from '../email-validation/email-validation.module.js';
 import { EmailModule } from '../email/email.module.js';
+import { TurnstileModule } from '../common/turnstile/turnstile.module.js';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { EmailModule } from '../email/email.module.js';
     ThrottlerModule.forRoot([{ ttl: 15 * 60 * 1000, limit: 3 }]),
     EmailValidationModule,
     EmailModule,
+    TurnstileModule,
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy],
