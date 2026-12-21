@@ -37,6 +37,32 @@ export class AuthService {
     return createHash('sha256').update(value).digest('hex');
   }
 
+  private createVerificationToken(now = new Date()) {
+    const token = randomBytes(32).toString('hex');
+
+    return {
+      token,
+      tokenHash: this.sha256(token),
+      expiresAt: new Date(now.getTime() + 24 * 60 * 60 * 1000),
+    };
+  }
+
+  private async sendVerificationEmail(
+    user: { name: string; email: string },
+    token: string,
+  ) {
+    const frontendUrl = this.config
+      .getOrThrow<string>('FRONTEND_URL')
+      .replace(/\/$/, '');
+    const verificationUrl = `${frontendUrl}/verify-email?token=${encodeURIComponent(token)}`;
+
+    await this.emailService.sendTemplate(user.email, 'EMAIL_VERIFICATION', {
+      name: user.name,
+      verificationUrl,
+      expirationHours: 24,
+    });
+  }
+
   private async getRolesForUser(userId: bigint): Promise<string[]> {
     const rows = await this.prisma.user_roles.findMany({
       where: { user_id: userId },
@@ -73,11 +99,7 @@ export class AuthService {
     // 3. Preparar contraseña, roles y token de verificación.
     const passwordHash = await bcrypt.hash(dto.password, 12);
     const roleNames = INTENT_ROLES[dto.intent];
-
-    const verificationToken = randomBytes(32).toString('hex');
-    const verificationTokenHash = this.sha256(verificationToken);
-
-    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    const verification = this.createVerificationToken();
 
     // 4. Crear usuario, roles y token en una sola transacción.
     const user = await this.prisma.$transaction(async (tx) => {
@@ -113,27 +135,16 @@ export class AuthService {
       await tx.email_verification_tokens.create({
         data: {
           user_id: created.id,
-          token_hash: verificationTokenHash,
-          expires_at: expiresAt,
+          token_hash: verification.tokenHash,
+          expires_at: verification.expiresAt,
         },
       });
 
       return created;
     });
 
-    // 5. Construir URL de verificación.
-    const frontendUrl = this.config
-      .getOrThrow<string>('FRONTEND_URL')
-      .replace(/\/$/, '');
-
-    const verificationUrl = `${frontendUrl}/verify-email?token=${encodeURIComponent(verificationToken)}`;
-
-    // 6. Enviar correo utilizando la plantilla almacenada en MariaDB.
-    await this.emailService.sendTemplate(user.email, 'EMAIL_VERIFICATION', {
-      name: user.name,
-      verificationUrl,
-      expirationHours: 24,
-    });
+    // 5. Enviar correo utilizando la plantilla almacenada en MariaDB.
+    await this.sendVerificationEmail(user, verification.token);
 
     // 7. No generar JWT hasta que el correo esté verificado.
     return {
@@ -151,6 +162,60 @@ export class AuthService {
         emailValidatedAt: user.email_validated_at,
       },
     };
+  }
+
+  async resendVerification(emailInput: string) {
+    const response = {
+      success: true,
+      message:
+        'Si existe una cuenta pendiente con ese correo, recibirás un nuevo enlace de verificación.',
+    };
+    const email = emailInput.trim().toLowerCase();
+    const user = await this.prisma.users.findUnique({
+      where: { email },
+      select: { id: true, name: true, email: true, status: true },
+    });
+
+    if (!user || user.status !== 'PENDING') {
+      return response;
+    }
+
+    const now = new Date();
+    const verification = this.createVerificationToken(now);
+
+    const pendingUser = await this.prisma.$transaction(async (tx) => {
+      await tx.email_verification_tokens.updateMany({
+        where: { user_id: user.id, used_at: null },
+        data: { used_at: now },
+      });
+
+      const stillPending = await tx.$queryRaw<{ id: bigint }[]>`
+        SELECT id FROM users
+        WHERE id = ${user.id} AND status = 'PENDING'
+        FOR UPDATE
+      `;
+
+      if (stillPending.length !== 1) {
+        return null;
+      }
+
+      await tx.email_verification_tokens.create({
+        data: {
+          user_id: user.id,
+          token_hash: verification.tokenHash,
+          expires_at: verification.expiresAt,
+        },
+      });
+
+      return { name: user.name, email: user.email };
+    });
+
+    if (!pendingUser) {
+      return response;
+    }
+
+    await this.sendVerificationEmail(pendingUser, verification.token);
+    return response;
   }
 
   async verifyEmail(token: string) {

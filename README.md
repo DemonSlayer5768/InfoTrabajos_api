@@ -92,6 +92,7 @@ Authorization: Bearer <accessToken>
 |---|---|---|---|
 | `POST` | `/api/auth/register` | Público | Registra una cuenta `PENDING`, asigna sus roles y envía el enlace de verificación. |
 | `POST` | `/api/auth/verify-email` | Público | Valida el token, activa la cuenta y devuelve tokens de sesión. |
+| `POST` | `/api/auth/resend-verification` | Público | Reenvía la verificación solo a cuentas pendientes. Límite: 3 solicitudes por IP cada 15 minutos. |
 | `POST` | `/api/auth/login` | Público | Inicia sesión y entrega tokens. |
 | `POST` | `/api/auth/refresh` | Público | Rota el refresh token y entrega nuevos tokens. |
 | `POST` | `/api/auth/logout` | Público | Revoca el refresh token recibido. |
@@ -112,6 +113,25 @@ Ejemplo de registro:
 `intent` acepta `CLIENT`, `WORKER` o `BOTH`. `phone` es opcional. Los endpoints de inicio de sesión, renovación y cierre de sesión reciben un JSON con `email` y `password`, o `refreshToken`, según corresponda.
 
 El registro no inicia sesión inmediatamente. El enlace enviado por correo abre la ruta web `/verify-email`; al confirmar el token, la API activa la cuenta y entrega access y refresh tokens. La web los guarda y dirige al usuario al dashboard correspondiente a sus roles.
+
+Para solicitar otro enlace, envía el correo a `POST /api/auth/resend-verification`:
+
+```json
+{
+  "email": "ana@example.com"
+}
+```
+
+La respuesta es genérica, incluso si el correo no está registrado o la cuenta ya está activa, para no revelar el estado de una cuenta:
+
+```json
+{
+  "success": true,
+  "message": "Si existe una cuenta pendiente con ese correo, recibirás un nuevo enlace de verificación."
+}
+```
+
+Solo las cuentas `PENDING` reciben un mensaje. Cada reenvío invalida sus tokens anteriores, genera un token criptográficamente seguro con expiración de 24 horas y envía la plantilla `EMAIL_VERIFICATION`. El endpoint permite 3 solicitudes por IP cada 15 minutos; las solicitudes excedentes reciben `429 Too Many Requests`. El contador se guarda en memoria por instancia, así que los despliegues con varias instancias requieren almacenamiento compartido y una configuración de proxy que conserve la IP real del cliente.
 
 ### Usuarios y roles
 
@@ -199,6 +219,6 @@ npm run test:cov
 - Configura las variables secretas en el gestor de secretos del entorno y mantén `.env` fuera de Git.
 - En producción, configura `DEBOUNCE_ENABLED=true` si el registro debe validar con DeBounce; el modo simulado no comprueba que la dirección pueda recibir correo.
 - CORS está limitado actualmente a `http://localhost:5173` en `src/main.ts`. Actualiza el origen permitido antes de conectar un frontend desplegado. Aunque `FRONTEND_URL` puede estar en `.env`, el código actual no lo utiliza para configurar CORS.
-- El registro establece el estado del usuario en `PENDING` y actualmente entrega tokens; la estrategia JWT bloquea usuarios `SUSPENDED` e `INACTIVE`, pero no `PENDING`. Si el producto requiere verificación de propiedad del correo, completa ese flujo y restringe las cuentas pendientes antes de producción.
+- El registro establece el estado del usuario en `PENDING`; la cuenta se activa y recibe tokens al verificarse el correo. El reenvío está limitado a tres solicitudes por IP cada 15 minutos y usa almacenamiento en memoria por instancia.
 - Configura y aplica migraciones como paso de despliegue una vez que exista una estrategia de migración para la base actual.
 - NestJS Observe se habilita con `NODE_ENV=production` y credenciales configuradas.

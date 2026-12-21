@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
+import { createHash } from 'node:crypto';
 import { EmailService } from '../email/email.service.js';
 import { EmailValidationService } from '../email-validation/email-validation.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -10,12 +11,15 @@ describe('AuthService email verification', () => {
   let service: AuthService;
 
   const transactionClient = {
+    $queryRaw: vi.fn(),
     email_verification_tokens: {
       findUnique: vi.fn(),
       updateMany: vi.fn(),
+      create: vi.fn(),
     },
     users: {
       updateMany: vi.fn(),
+      findFirst: vi.fn(),
     },
   };
 
@@ -27,9 +31,15 @@ describe('AuthService email verification', () => {
     user_roles: {
       findMany: vi.fn(),
     },
+    users: {
+      findUnique: vi.fn(),
+    },
     refresh_tokens: {
       create: vi.fn(),
     },
+  };
+  const emailService = {
+    sendTemplate: vi.fn(),
   };
 
   beforeEach(async () => {
@@ -51,13 +61,14 @@ describe('AuthService email verification', () => {
                 JWT_ACCESS_SECRET: 'test-secret-with-more-than-32-characters',
                 JWT_ACCESS_EXPIRES_IN: '15m',
                 JWT_REFRESH_EXPIRES_IN: '7d',
+                FRONTEND_URL: 'http://localhost:5173',
               };
               return values[key];
             }),
           },
         },
         { provide: EmailValidationService, useValue: {} },
-        { provide: EmailService, useValue: {} },
+        { provide: EmailService, useValue: emailService },
       ],
     }).compile();
 
@@ -121,5 +132,89 @@ describe('AuthService email verification', () => {
       roles: ['CLIENT'],
     });
     expect(result.refreshToken).toMatch(/^[a-f0-9]{96}$/);
+  });
+
+  it('replaces pending verification tokens and sends the verification template', async () => {
+    prisma.users.findUnique.mockResolvedValue({
+      id: 42n,
+      name: 'Ana',
+      email: 'ana@example.com',
+      status: 'PENDING',
+    });
+    transactionClient.$queryRaw.mockResolvedValue([{ id: 42n }]);
+    transactionClient.email_verification_tokens.updateMany.mockResolvedValue({
+      count: 1,
+    });
+    transactionClient.email_verification_tokens.create.mockResolvedValue({});
+    emailService.sendTemplate.mockResolvedValue({ success: true });
+
+    const result = await service.resendVerification(' ANA@example.com ');
+
+    const updateCall =
+      transactionClient.email_verification_tokens.updateMany.mock.calls[0][0];
+    const createCall =
+      transactionClient.email_verification_tokens.create.mock.calls[0][0];
+    const variables = emailService.sendTemplate.mock.calls[0][2];
+    const token = new URL(variables.verificationUrl).searchParams.get('token');
+
+    if (!token) {
+      throw new Error('Verification URL did not include a token.');
+    }
+
+    expect(result.success).toBe(true);
+    expect(prisma.users.findUnique).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { email: 'ana@example.com' } }),
+    );
+    expect(transactionClient.email_verification_tokens.updateMany).toHaveBeenCalledWith({
+      where: { user_id: 42n, used_at: null },
+      data: { used_at: expect.any(Date) },
+    });
+    expect(createCall.data.token_hash).toBe(
+      createHash('sha256').update(token).digest('hex'),
+    );
+    expect(
+      createCall.data.expires_at.getTime() -
+        updateCall.data.used_at.getTime(),
+    ).toBe(24 * 60 * 60 * 1000);
+    expect(token).toMatch(/^[a-f0-9]{64}$/);
+    expect(emailService.sendTemplate).toHaveBeenCalledWith(
+      'ana@example.com',
+      'EMAIL_VERIFICATION',
+      expect.objectContaining({
+        name: 'Ana',
+        verificationUrl: expect.stringContaining(token),
+        expirationHours: 24,
+      }),
+    );
+  });
+
+  it('does not send a verification email to active users', async () => {
+    prisma.users.findUnique.mockResolvedValue({
+      id: 42n,
+      name: 'Ana',
+      email: 'ana@example.com',
+      status: 'ACTIVE',
+    });
+
+    const result = await service.resendVerification('ana@example.com');
+
+    expect(result.success).toBe(true);
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+    expect(emailService.sendTemplate).not.toHaveBeenCalled();
+  });
+
+  it('does not send if the account becomes active before the resend transaction', async () => {
+    prisma.users.findUnique.mockResolvedValue({
+      id: 42n,
+      name: 'Ana',
+      email: 'ana@example.com',
+      status: 'PENDING',
+    });
+    transactionClient.$queryRaw.mockResolvedValue([]);
+
+    await service.resendVerification('ana@example.com');
+
+    expect(transactionClient.email_verification_tokens.create).not.toHaveBeenCalled();
+    expect(emailService.sendTemplate).not.toHaveBeenCalled();
   });
 });
