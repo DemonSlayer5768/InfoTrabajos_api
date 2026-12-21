@@ -114,15 +114,24 @@ export class EmailService {
         'Content-Type: text/html; charset=UTF-8',
         'Content-Transfer-Encoding: base64',
         '',
-        Buffer.from(html, 'utf-8').toString('base64'),
+        Buffer.from(html, 'utf-8')
+          .toString('base64')
+          .match(/.{1,76}/g)!
+          .join('\r\n'),
       ].join('\r\n');
 
       const raw = Buffer.from(message, 'utf-8').toString('base64url');
+
+      this.logger.log(`Enviando correo a: ${to}`);
 
       const response = await gmail.users.messages.send({
         userId: 'me',
         requestBody: { raw },
       });
+
+      this.logger.log(
+        `Correo aceptado por Gmail. Message ID: ${response.data.id}`,
+      );
 
       return {
         success: true,

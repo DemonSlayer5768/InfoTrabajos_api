@@ -204,7 +204,7 @@ export class AuthService {
     const tokenHash = this.sha256(token);
     const now = new Date();
 
-    return this.prisma.$transaction(async (tx) => {
+    const user = await this.prisma.$transaction(async (tx) => {
       const stored = await tx.email_verification_tokens.findUnique({
         where: { token_hash: tokenHash },
         include: { users: true },
@@ -257,11 +257,33 @@ export class AuthService {
       }
 
       return {
-        success: true,
-        message:
-          'Tu correo electrónico ha sido verificado. Tu cuenta está activa.',
+        id: stored.users.id,
+        name: stored.users.name,
+        lastName: stored.users.last_name,
+        email: stored.users.email,
+        phone: stored.users.phone,
+        emailVerifiedAt: now,
       };
     });
+
+    const roles = await this.getRolesForUser(user.id);
+    const tokens = await this.issueTokens(user.id, user.email, roles);
+
+    return {
+      success: true,
+      message: 'Tu correo electrónico ha sido verificado. Tu cuenta está activa.',
+      user: {
+        id: user.id.toString(),
+        name: user.name,
+        lastName: user.lastName,
+        email: user.email,
+        phone: user.phone,
+        status: 'ACTIVE',
+        emailVerifiedAt: user.emailVerifiedAt,
+        roles,
+      },
+      ...tokens,
+    };
   }
 
   async login(dto: LoginDto) {

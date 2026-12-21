@@ -90,7 +90,8 @@ Authorization: Bearer <accessToken>
 
 | Método | Ruta | Acceso | Descripción |
 |---|---|---|---|
-| `POST` | `/api/auth/register` | Público | Registra un usuario y asigna los roles solicitados. |
+| `POST` | `/api/auth/register` | Público | Registra una cuenta `PENDING`, asigna sus roles y envía el enlace de verificación. |
+| `POST` | `/api/auth/verify-email` | Público | Valida el token, activa la cuenta y devuelve tokens de sesión. |
 | `POST` | `/api/auth/login` | Público | Inicia sesión y entrega tokens. |
 | `POST` | `/api/auth/refresh` | Público | Rota el refresh token y entrega nuevos tokens. |
 | `POST` | `/api/auth/logout` | Público | Revoca el refresh token recibido. |
@@ -109,6 +110,8 @@ Ejemplo de registro:
 ```
 
 `intent` acepta `CLIENT`, `WORKER` o `BOTH`. `phone` es opcional. Los endpoints de inicio de sesión, renovación y cierre de sesión reciben un JSON con `email` y `password`, o `refreshToken`, según corresponda.
+
+El registro no inicia sesión inmediatamente. El enlace enviado por correo abre la ruta web `/verify-email`; al confirmar el token, la API activa la cuenta y entrega access y refresh tokens. La web los guarda y dirige al usuario al dashboard correspondiente a sus roles.
 
 ### Usuarios y roles
 
