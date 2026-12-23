@@ -68,7 +68,9 @@ export const ModelName = {
   services: 'services',
   user_roles: 'user_roles',
   users: 'users',
-  worker_profiles: 'worker_profiles'
+  worker_profiles: 'worker_profiles',
+  user_preferences: 'user_preferences',
+  worker_portfolio_images: 'worker_portfolio_images'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -303,6 +305,11 @@ export const UsersScalarFieldEnum = {
   email: 'email',
   password_hash: 'password_hash',
   phone: 'phone',
+  birth_date: 'birth_date',
+  bio: 'bio',
+  email_notifications: 'email_notifications',
+  platform_notifications: 'platform_notifications',
+  searchable_profile: 'searchable_profile',
   profile_image: 'profile_image',
   email_verified_at: 'email_verified_at',
   status: 'status',
@@ -322,6 +329,12 @@ export const Worker_profilesScalarFieldEnum = {
   description: 'description',
   experience_years: 'experience_years',
   occupation: 'occupation',
+  specialty: 'specialty',
+  base_rate: 'base_rate',
+  base_rate_unit: 'base_rate_unit',
+  coverage_city: 'coverage_city',
+  coverage_radius_km: 'coverage_radius_km',
+  coverage_notes: 'coverage_notes',
   availability: 'availability',
   average_rating: 'average_rating',
   total_reviews: 'total_reviews',
@@ -333,20 +346,36 @@ export const Worker_profilesScalarFieldEnum = {
 export type Worker_profilesScalarFieldEnum = (typeof Worker_profilesScalarFieldEnum)[keyof typeof Worker_profilesScalarFieldEnum]
 
 
+export const User_preferencesScalarFieldEnum = {
+  user_id: 'user_id',
+  email_notifications: 'email_notifications',
+  platform_notifications: 'platform_notifications',
+  searchable_profile: 'searchable_profile',
+  theme: 'theme',
+  updated_at: 'updated_at'
+} as const
+
+export type User_preferencesScalarFieldEnum = (typeof User_preferencesScalarFieldEnum)[keyof typeof User_preferencesScalarFieldEnum]
+
+
+export const Worker_portfolio_imagesScalarFieldEnum = {
+  id: 'id',
+  worker_id: 'worker_id',
+  image_url: 'image_url',
+  caption: 'caption',
+  position: 'position',
+  created_at: 'created_at'
+} as const
+
+export type Worker_portfolio_imagesScalarFieldEnum = (typeof Worker_portfolio_imagesScalarFieldEnum)[keyof typeof Worker_portfolio_imagesScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
-
-
-export const NullableJsonNullValueInput = {
-  DbNull: DbNull,
-  JsonNull: JsonNull
-} as const
-
-export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const NullsOrder = {
@@ -382,29 +411,13 @@ export const categoriesOrderByRelevanceFieldEnum = {
 export type categoriesOrderByRelevanceFieldEnum = (typeof categoriesOrderByRelevanceFieldEnum)[keyof typeof categoriesOrderByRelevanceFieldEnum]
 
 
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
 export const email_templatesOrderByRelevanceFieldEnum = {
   template_key: 'template_key',
   name: 'name',
   subject: 'subject',
   html_body: 'html_body',
   text_body: 'text_body',
+  variables: 'variables',
   locale: 'locale'
 } as const
 
@@ -493,6 +506,7 @@ export const usersOrderByRelevanceFieldEnum = {
   email: 'email',
   password_hash: 'password_hash',
   phone: 'phone',
+  bio: 'bio',
   profile_image: 'profile_image',
   email_validation_status: 'email_validation_status',
   email_validation_reason: 'email_validation_reason'
@@ -503,8 +517,27 @@ export type usersOrderByRelevanceFieldEnum = (typeof usersOrderByRelevanceFieldE
 
 export const worker_profilesOrderByRelevanceFieldEnum = {
   description: 'description',
-  occupation: 'occupation'
+  occupation: 'occupation',
+  specialty: 'specialty',
+  base_rate_unit: 'base_rate_unit',
+  coverage_city: 'coverage_city',
+  coverage_notes: 'coverage_notes'
 } as const
 
 export type worker_profilesOrderByRelevanceFieldEnum = (typeof worker_profilesOrderByRelevanceFieldEnum)[keyof typeof worker_profilesOrderByRelevanceFieldEnum]
+
+
+export const user_preferencesOrderByRelevanceFieldEnum = {
+  theme: 'theme'
+} as const
+
+export type user_preferencesOrderByRelevanceFieldEnum = (typeof user_preferencesOrderByRelevanceFieldEnum)[keyof typeof user_preferencesOrderByRelevanceFieldEnum]
+
+
+export const worker_portfolio_imagesOrderByRelevanceFieldEnum = {
+  image_url: 'image_url',
+  caption: 'caption'
+} as const
+
+export type worker_portfolio_imagesOrderByRelevanceFieldEnum = (typeof worker_portfolio_imagesOrderByRelevanceFieldEnum)[keyof typeof worker_portfolio_imagesOrderByRelevanceFieldEnum]
 

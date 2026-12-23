@@ -41,6 +41,11 @@ export type UsersMinAggregateOutputType = {
   email: string | null
   password_hash: string | null
   phone: string | null
+  birth_date: Date | null
+  bio: string | null
+  email_notifications: boolean | null
+  platform_notifications: boolean | null
+  searchable_profile: boolean | null
   profile_image: string | null
   email_verified_at: Date | null
   status: $Enums.users_status | null
@@ -58,6 +63,11 @@ export type UsersMaxAggregateOutputType = {
   email: string | null
   password_hash: string | null
   phone: string | null
+  birth_date: Date | null
+  bio: string | null
+  email_notifications: boolean | null
+  platform_notifications: boolean | null
+  searchable_profile: boolean | null
   profile_image: string | null
   email_verified_at: Date | null
   status: $Enums.users_status | null
@@ -75,6 +85,11 @@ export type UsersCountAggregateOutputType = {
   email: number
   password_hash: number
   phone: number
+  birth_date: number
+  bio: number
+  email_notifications: number
+  platform_notifications: number
+  searchable_profile: number
   profile_image: number
   email_verified_at: number
   status: number
@@ -102,6 +117,11 @@ export type UsersMinAggregateInputType = {
   email?: true
   password_hash?: true
   phone?: true
+  birth_date?: true
+  bio?: true
+  email_notifications?: true
+  platform_notifications?: true
+  searchable_profile?: true
   profile_image?: true
   email_verified_at?: true
   status?: true
@@ -119,6 +139,11 @@ export type UsersMaxAggregateInputType = {
   email?: true
   password_hash?: true
   phone?: true
+  birth_date?: true
+  bio?: true
+  email_notifications?: true
+  platform_notifications?: true
+  searchable_profile?: true
   profile_image?: true
   email_verified_at?: true
   status?: true
@@ -136,6 +161,11 @@ export type UsersCountAggregateInputType = {
   email?: true
   password_hash?: true
   phone?: true
+  birth_date?: true
+  bio?: true
+  email_notifications?: true
+  platform_notifications?: true
+  searchable_profile?: true
   profile_image?: true
   email_verified_at?: true
   status?: true
@@ -240,6 +270,11 @@ export type UsersGroupByOutputType = {
   email: string
   password_hash: string
   phone: string | null
+  birth_date: Date | null
+  bio: string | null
+  email_notifications: boolean
+  platform_notifications: boolean
+  searchable_profile: boolean
   profile_image: string | null
   email_verified_at: Date | null
   status: $Enums.users_status
@@ -280,6 +315,11 @@ export type usersWhereInput = {
   email?: Prisma.StringFilter<"users"> | string
   password_hash?: Prisma.StringFilter<"users"> | string
   phone?: Prisma.StringNullableFilter<"users"> | string | null
+  birth_date?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  bio?: Prisma.StringNullableFilter<"users"> | string | null
+  email_notifications?: Prisma.BoolFilter<"users"> | boolean
+  platform_notifications?: Prisma.BoolFilter<"users"> | boolean
+  searchable_profile?: Prisma.BoolFilter<"users"> | boolean
   profile_image?: Prisma.StringNullableFilter<"users"> | string | null
   email_verified_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   status?: Prisma.Enumusers_statusFilter<"users"> | $Enums.users_status
@@ -300,7 +340,9 @@ export type usersWhereInput = {
   reviews_reviews_client_idTousers?: Prisma.ReviewsListRelationFilter
   reviews_reviews_worker_idTousers?: Prisma.ReviewsListRelationFilter
   services?: Prisma.ServicesListRelationFilter
+  user_preferences?: Prisma.XOR<Prisma.User_preferencesNullableScalarRelationFilter, Prisma.user_preferencesWhereInput> | null
   user_roles?: Prisma.User_rolesListRelationFilter
+  worker_portfolio_images?: Prisma.Worker_portfolio_imagesListRelationFilter
   worker_profiles?: Prisma.XOR<Prisma.Worker_profilesNullableScalarRelationFilter, Prisma.worker_profilesWhereInput> | null
 }
 
@@ -311,6 +353,11 @@ export type usersOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  birth_date?: Prisma.SortOrderInput | Prisma.SortOrder
+  bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  email_notifications?: Prisma.SortOrder
+  platform_notifications?: Prisma.SortOrder
+  searchable_profile?: Prisma.SortOrder
   profile_image?: Prisma.SortOrderInput | Prisma.SortOrder
   email_verified_at?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -331,7 +378,9 @@ export type usersOrderByWithRelationInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsOrderByRelationAggregateInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsOrderByRelationAggregateInput
   services?: Prisma.servicesOrderByRelationAggregateInput
+  user_preferences?: Prisma.user_preferencesOrderByWithRelationInput
   user_roles?: Prisma.user_rolesOrderByRelationAggregateInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesOrderByRelationAggregateInput
   worker_profiles?: Prisma.worker_profilesOrderByWithRelationInput
   _relevance?: Prisma.usersOrderByRelevanceInput
 }
@@ -346,6 +395,11 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   last_name?: Prisma.StringFilter<"users"> | string
   password_hash?: Prisma.StringFilter<"users"> | string
   phone?: Prisma.StringNullableFilter<"users"> | string | null
+  birth_date?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  bio?: Prisma.StringNullableFilter<"users"> | string | null
+  email_notifications?: Prisma.BoolFilter<"users"> | boolean
+  platform_notifications?: Prisma.BoolFilter<"users"> | boolean
+  searchable_profile?: Prisma.BoolFilter<"users"> | boolean
   profile_image?: Prisma.StringNullableFilter<"users"> | string | null
   email_verified_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   status?: Prisma.Enumusers_statusFilter<"users"> | $Enums.users_status
@@ -366,7 +420,9 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   reviews_reviews_client_idTousers?: Prisma.ReviewsListRelationFilter
   reviews_reviews_worker_idTousers?: Prisma.ReviewsListRelationFilter
   services?: Prisma.ServicesListRelationFilter
+  user_preferences?: Prisma.XOR<Prisma.User_preferencesNullableScalarRelationFilter, Prisma.user_preferencesWhereInput> | null
   user_roles?: Prisma.User_rolesListRelationFilter
+  worker_portfolio_images?: Prisma.Worker_portfolio_imagesListRelationFilter
   worker_profiles?: Prisma.XOR<Prisma.Worker_profilesNullableScalarRelationFilter, Prisma.worker_profilesWhereInput> | null
 }, "id" | "email">
 
@@ -377,6 +433,11 @@ export type usersOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  birth_date?: Prisma.SortOrderInput | Prisma.SortOrder
+  bio?: Prisma.SortOrderInput | Prisma.SortOrder
+  email_notifications?: Prisma.SortOrder
+  platform_notifications?: Prisma.SortOrder
+  searchable_profile?: Prisma.SortOrder
   profile_image?: Prisma.SortOrderInput | Prisma.SortOrder
   email_verified_at?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -402,6 +463,11 @@ export type usersScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"users"> | string
   password_hash?: Prisma.StringWithAggregatesFilter<"users"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
+  birth_date?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
+  bio?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
+  email_notifications?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
+  platform_notifications?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
+  searchable_profile?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
   profile_image?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   email_verified_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
   status?: Prisma.Enumusers_statusWithAggregatesFilter<"users"> | $Enums.users_status
@@ -419,6 +485,11 @@ export type usersCreateInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -439,7 +510,9 @@ export type usersCreateInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -450,6 +523,11 @@ export type usersUncheckedCreateInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -470,7 +548,9 @@ export type usersUncheckedCreateInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -481,6 +561,11 @@ export type usersUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -501,7 +586,9 @@ export type usersUpdateInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -512,6 +599,11 @@ export type usersUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -532,7 +624,9 @@ export type usersUncheckedUpdateInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -543,6 +637,11 @@ export type usersCreateManyInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -560,6 +659,11 @@ export type usersUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -577,6 +681,11 @@ export type usersUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -605,6 +714,11 @@ export type usersCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  birth_date?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
+  email_notifications?: Prisma.SortOrder
+  platform_notifications?: Prisma.SortOrder
+  searchable_profile?: Prisma.SortOrder
   profile_image?: Prisma.SortOrder
   email_verified_at?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -626,6 +740,11 @@ export type usersMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  birth_date?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
+  email_notifications?: Prisma.SortOrder
+  platform_notifications?: Prisma.SortOrder
+  searchable_profile?: Prisma.SortOrder
   profile_image?: Prisma.SortOrder
   email_verified_at?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -643,6 +762,11 @@ export type usersMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   password_hash?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  birth_date?: Prisma.SortOrder
+  bio?: Prisma.SortOrder
+  email_notifications?: Prisma.SortOrder
+  platform_notifications?: Prisma.SortOrder
+  searchable_profile?: Prisma.SortOrder
   profile_image?: Prisma.SortOrder
   email_verified_at?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -857,6 +981,34 @@ export type usersUpdateOneRequiredWithoutWorker_profilesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutWorker_profilesInput, Prisma.usersUpdateWithoutWorker_profilesInput>, Prisma.usersUncheckedUpdateWithoutWorker_profilesInput>
 }
 
+export type usersCreateNestedOneWithoutUser_preferencesInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutUser_preferencesInput, Prisma.usersUncheckedCreateWithoutUser_preferencesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutUser_preferencesInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutUser_preferencesNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutUser_preferencesInput, Prisma.usersUncheckedCreateWithoutUser_preferencesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutUser_preferencesInput
+  upsert?: Prisma.usersUpsertWithoutUser_preferencesInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutUser_preferencesInput, Prisma.usersUpdateWithoutUser_preferencesInput>, Prisma.usersUncheckedUpdateWithoutUser_preferencesInput>
+}
+
+export type usersCreateNestedOneWithoutWorker_portfolio_imagesInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutWorker_portfolio_imagesInput, Prisma.usersUncheckedCreateWithoutWorker_portfolio_imagesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutWorker_portfolio_imagesInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutWorker_portfolio_imagesNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutWorker_portfolio_imagesInput, Prisma.usersUncheckedCreateWithoutWorker_portfolio_imagesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutWorker_portfolio_imagesInput
+  upsert?: Prisma.usersUpsertWithoutWorker_portfolio_imagesInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutWorker_portfolio_imagesInput, Prisma.usersUpdateWithoutWorker_portfolio_imagesInput>, Prisma.usersUncheckedUpdateWithoutWorker_portfolio_imagesInput>
+}
+
 export type usersCreateWithoutAddressesInput = {
   id?: bigint | number
   name: string
@@ -864,6 +1016,11 @@ export type usersCreateWithoutAddressesInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -883,7 +1040,9 @@ export type usersCreateWithoutAddressesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -894,6 +1053,11 @@ export type usersUncheckedCreateWithoutAddressesInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -913,7 +1077,9 @@ export type usersUncheckedCreateWithoutAddressesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -940,6 +1106,11 @@ export type usersUpdateWithoutAddressesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -959,7 +1130,9 @@ export type usersUpdateWithoutAddressesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -970,6 +1143,11 @@ export type usersUncheckedUpdateWithoutAddressesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -989,7 +1167,9 @@ export type usersUncheckedUpdateWithoutAddressesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -1000,6 +1180,11 @@ export type usersCreateWithoutClient_profilesInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1019,7 +1204,9 @@ export type usersCreateWithoutClient_profilesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -1030,6 +1217,11 @@ export type usersUncheckedCreateWithoutClient_profilesInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1049,7 +1241,9 @@ export type usersUncheckedCreateWithoutClient_profilesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -1076,6 +1270,11 @@ export type usersUpdateWithoutClient_profilesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1095,7 +1294,9 @@ export type usersUpdateWithoutClient_profilesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -1106,6 +1307,11 @@ export type usersUncheckedUpdateWithoutClient_profilesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1125,7 +1331,9 @@ export type usersUncheckedUpdateWithoutClient_profilesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -1136,6 +1344,11 @@ export type usersCreateWithoutEmail_verification_tokensInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1155,7 +1368,9 @@ export type usersCreateWithoutEmail_verification_tokensInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -1166,6 +1381,11 @@ export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1185,7 +1405,9 @@ export type usersUncheckedCreateWithoutEmail_verification_tokensInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -1212,6 +1434,11 @@ export type usersUpdateWithoutEmail_verification_tokensInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1231,7 +1458,9 @@ export type usersUpdateWithoutEmail_verification_tokensInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -1242,6 +1471,11 @@ export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1261,7 +1495,9 @@ export type usersUncheckedUpdateWithoutEmail_verification_tokensInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -1272,6 +1508,11 @@ export type usersCreateWithoutJob_requests_job_requests_client_idTousersInput = 
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1291,7 +1532,9 @@ export type usersCreateWithoutJob_requests_job_requests_client_idTousersInput = 
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -1302,6 +1545,11 @@ export type usersUncheckedCreateWithoutJob_requests_job_requests_client_idTouser
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1321,7 +1569,9 @@ export type usersUncheckedCreateWithoutJob_requests_job_requests_client_idTouser
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -1337,6 +1587,11 @@ export type usersCreateWithoutJob_requests_job_requests_worker_idTousersInput = 
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1356,7 +1611,9 @@ export type usersCreateWithoutJob_requests_job_requests_worker_idTousersInput = 
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -1367,6 +1624,11 @@ export type usersUncheckedCreateWithoutJob_requests_job_requests_worker_idTouser
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1386,7 +1648,9 @@ export type usersUncheckedCreateWithoutJob_requests_job_requests_worker_idTouser
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -1413,6 +1677,11 @@ export type usersUpdateWithoutJob_requests_job_requests_client_idTousersInput = 
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1432,7 +1701,9 @@ export type usersUpdateWithoutJob_requests_job_requests_client_idTousersInput = 
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -1443,6 +1714,11 @@ export type usersUncheckedUpdateWithoutJob_requests_job_requests_client_idTouser
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1462,7 +1738,9 @@ export type usersUncheckedUpdateWithoutJob_requests_job_requests_client_idTouser
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -1484,6 +1762,11 @@ export type usersUpdateWithoutJob_requests_job_requests_worker_idTousersInput = 
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1503,7 +1786,9 @@ export type usersUpdateWithoutJob_requests_job_requests_worker_idTousersInput = 
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -1514,6 +1799,11 @@ export type usersUncheckedUpdateWithoutJob_requests_job_requests_worker_idTouser
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1533,7 +1823,9 @@ export type usersUncheckedUpdateWithoutJob_requests_job_requests_worker_idTouser
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -1544,6 +1836,11 @@ export type usersCreateWithoutMessagesInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1563,7 +1860,9 @@ export type usersCreateWithoutMessagesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -1574,6 +1873,11 @@ export type usersUncheckedCreateWithoutMessagesInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1593,7 +1897,9 @@ export type usersUncheckedCreateWithoutMessagesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -1620,6 +1926,11 @@ export type usersUpdateWithoutMessagesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1639,7 +1950,9 @@ export type usersUpdateWithoutMessagesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -1650,6 +1963,11 @@ export type usersUncheckedUpdateWithoutMessagesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1669,7 +1987,9 @@ export type usersUncheckedUpdateWithoutMessagesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -1680,6 +2000,11 @@ export type usersCreateWithoutNotificationsInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1699,7 +2024,9 @@ export type usersCreateWithoutNotificationsInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -1710,6 +2037,11 @@ export type usersUncheckedCreateWithoutNotificationsInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1729,7 +2061,9 @@ export type usersUncheckedCreateWithoutNotificationsInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -1756,6 +2090,11 @@ export type usersUpdateWithoutNotificationsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1775,7 +2114,9 @@ export type usersUpdateWithoutNotificationsInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -1786,6 +2127,11 @@ export type usersUncheckedUpdateWithoutNotificationsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1805,7 +2151,9 @@ export type usersUncheckedUpdateWithoutNotificationsInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -1816,6 +2164,11 @@ export type usersCreateWithoutPassword_reset_tokensInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1835,7 +2188,9 @@ export type usersCreateWithoutPassword_reset_tokensInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -1846,6 +2201,11 @@ export type usersUncheckedCreateWithoutPassword_reset_tokensInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1865,7 +2225,9 @@ export type usersUncheckedCreateWithoutPassword_reset_tokensInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -1892,6 +2254,11 @@ export type usersUpdateWithoutPassword_reset_tokensInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1911,7 +2278,9 @@ export type usersUpdateWithoutPassword_reset_tokensInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -1922,6 +2291,11 @@ export type usersUncheckedUpdateWithoutPassword_reset_tokensInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -1941,7 +2315,9 @@ export type usersUncheckedUpdateWithoutPassword_reset_tokensInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -1952,6 +2328,11 @@ export type usersCreateWithoutRefresh_tokensInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -1971,7 +2352,9 @@ export type usersCreateWithoutRefresh_tokensInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -1982,6 +2365,11 @@ export type usersUncheckedCreateWithoutRefresh_tokensInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -2001,7 +2389,9 @@ export type usersUncheckedCreateWithoutRefresh_tokensInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -2028,6 +2418,11 @@ export type usersUpdateWithoutRefresh_tokensInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -2047,7 +2442,9 @@ export type usersUpdateWithoutRefresh_tokensInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -2058,6 +2455,11 @@ export type usersUncheckedUpdateWithoutRefresh_tokensInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -2077,7 +2479,9 @@ export type usersUncheckedUpdateWithoutRefresh_tokensInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -2088,6 +2492,11 @@ export type usersCreateWithoutReviews_reviews_client_idTousersInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -2107,7 +2516,9 @@ export type usersCreateWithoutReviews_reviews_client_idTousersInput = {
   refresh_tokens?: Prisma.refresh_tokensCreateNestedManyWithoutUsersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -2118,6 +2529,11 @@ export type usersUncheckedCreateWithoutReviews_reviews_client_idTousersInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -2137,7 +2553,9 @@ export type usersUncheckedCreateWithoutReviews_reviews_client_idTousersInput = {
   refresh_tokens?: Prisma.refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -2153,6 +2571,11 @@ export type usersCreateWithoutReviews_reviews_worker_idTousersInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -2172,7 +2595,9 @@ export type usersCreateWithoutReviews_reviews_worker_idTousersInput = {
   refresh_tokens?: Prisma.refresh_tokensCreateNestedManyWithoutUsersInput
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -2183,6 +2608,11 @@ export type usersUncheckedCreateWithoutReviews_reviews_worker_idTousersInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -2202,7 +2632,9 @@ export type usersUncheckedCreateWithoutReviews_reviews_worker_idTousersInput = {
   refresh_tokens?: Prisma.refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -2229,6 +2661,11 @@ export type usersUpdateWithoutReviews_reviews_client_idTousersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -2248,7 +2685,9 @@ export type usersUpdateWithoutReviews_reviews_client_idTousersInput = {
   refresh_tokens?: Prisma.refresh_tokensUpdateManyWithoutUsersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -2259,6 +2698,11 @@ export type usersUncheckedUpdateWithoutReviews_reviews_client_idTousersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -2278,7 +2722,9 @@ export type usersUncheckedUpdateWithoutReviews_reviews_client_idTousersInput = {
   refresh_tokens?: Prisma.refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -2300,6 +2746,11 @@ export type usersUpdateWithoutReviews_reviews_worker_idTousersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -2319,7 +2770,9 @@ export type usersUpdateWithoutReviews_reviews_worker_idTousersInput = {
   refresh_tokens?: Prisma.refresh_tokensUpdateManyWithoutUsersNestedInput
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -2330,6 +2783,11 @@ export type usersUncheckedUpdateWithoutReviews_reviews_worker_idTousersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -2349,7 +2807,9 @@ export type usersUncheckedUpdateWithoutReviews_reviews_worker_idTousersInput = {
   refresh_tokens?: Prisma.refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -2360,6 +2820,11 @@ export type usersCreateWithoutServicesInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -2379,7 +2844,9 @@ export type usersCreateWithoutServicesInput = {
   refresh_tokens?: Prisma.refresh_tokensCreateNestedManyWithoutUsersInput
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -2390,6 +2857,11 @@ export type usersUncheckedCreateWithoutServicesInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -2409,7 +2881,9 @@ export type usersUncheckedCreateWithoutServicesInput = {
   refresh_tokens?: Prisma.refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -2436,6 +2910,11 @@ export type usersUpdateWithoutServicesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -2455,7 +2934,9 @@ export type usersUpdateWithoutServicesInput = {
   refresh_tokens?: Prisma.refresh_tokensUpdateManyWithoutUsersNestedInput
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -2466,6 +2947,11 @@ export type usersUncheckedUpdateWithoutServicesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -2485,7 +2971,9 @@ export type usersUncheckedUpdateWithoutServicesInput = {
   refresh_tokens?: Prisma.refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -2496,6 +2984,11 @@ export type usersCreateWithoutUser_rolesInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -2516,6 +3009,8 @@ export type usersCreateWithoutUser_rolesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
 }
 
@@ -2526,6 +3021,11 @@ export type usersUncheckedCreateWithoutUser_rolesInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -2546,6 +3046,8 @@ export type usersUncheckedCreateWithoutUser_rolesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
   worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -2572,6 +3074,11 @@ export type usersUpdateWithoutUser_rolesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -2592,6 +3099,8 @@ export type usersUpdateWithoutUser_rolesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
@@ -2602,6 +3111,11 @@ export type usersUncheckedUpdateWithoutUser_rolesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -2622,6 +3136,8 @@ export type usersUncheckedUpdateWithoutUser_rolesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
   worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -2632,6 +3148,11 @@ export type usersCreateWithoutWorker_profilesInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -2652,7 +3173,9 @@ export type usersCreateWithoutWorker_profilesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutWorker_profilesInput = {
@@ -2662,6 +3185,11 @@ export type usersUncheckedCreateWithoutWorker_profilesInput = {
   email: string
   password_hash: string
   phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: string | null
   email_verified_at?: Date | string | null
   status?: $Enums.users_status
@@ -2682,7 +3210,9 @@ export type usersUncheckedCreateWithoutWorker_profilesInput = {
   reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
   services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
   user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutWorker_profilesInput = {
@@ -2708,6 +3238,175 @@ export type usersUpdateWithoutWorker_profilesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
+  client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  job_requests_job_requests_client_idTousers?: Prisma.job_requestsUpdateManyWithoutUsers_job_requests_client_idTousersNestedInput
+  job_requests_job_requests_worker_idTousers?: Prisma.job_requestsUpdateManyWithoutUsers_job_requests_worker_idTousersNestedInput
+  messages?: Prisma.messagesUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUsersNestedInput
+  refresh_tokens?: Prisma.refresh_tokensUpdateManyWithoutUsersNestedInput
+  reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
+  reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
+  services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutWorker_profilesInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  last_name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
+  client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  job_requests_job_requests_client_idTousers?: Prisma.job_requestsUncheckedUpdateManyWithoutUsers_job_requests_client_idTousersNestedInput
+  job_requests_job_requests_worker_idTousers?: Prisma.job_requestsUncheckedUpdateManyWithoutUsers_job_requests_worker_idTousersNestedInput
+  messages?: Prisma.messagesUncheckedUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUncheckedUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  refresh_tokens?: Prisma.refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
+  reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
+  services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
+}
+
+export type usersCreateWithoutUser_preferencesInput = {
+  id?: bigint | number
+  name: string
+  last_name: string
+  email: string
+  password_hash: string
+  phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
+  profile_image?: string | null
+  email_verified_at?: Date | string | null
+  status?: $Enums.users_status
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
+  addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
+  client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  job_requests_job_requests_client_idTousers?: Prisma.job_requestsCreateNestedManyWithoutUsers_job_requests_client_idTousersInput
+  job_requests_job_requests_worker_idTousers?: Prisma.job_requestsCreateNestedManyWithoutUsers_job_requests_worker_idTousersInput
+  messages?: Prisma.messagesCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUsersInput
+  refresh_tokens?: Prisma.refresh_tokensCreateNestedManyWithoutUsersInput
+  reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
+  reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
+  services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesCreateNestedManyWithoutUsersInput
+  worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
+}
+
+export type usersUncheckedCreateWithoutUser_preferencesInput = {
+  id?: bigint | number
+  name: string
+  last_name: string
+  email: string
+  password_hash: string
+  phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
+  profile_image?: string | null
+  email_verified_at?: Date | string | null
+  status?: $Enums.users_status
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
+  addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
+  client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  job_requests_job_requests_client_idTousers?: Prisma.job_requestsUncheckedCreateNestedManyWithoutUsers_job_requests_client_idTousersInput
+  job_requests_job_requests_worker_idTousers?: Prisma.job_requestsUncheckedCreateNestedManyWithoutUsers_job_requests_worker_idTousersInput
+  messages?: Prisma.messagesUncheckedCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUsersInput
+  refresh_tokens?: Prisma.refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
+  reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
+  reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
+  services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedCreateNestedManyWithoutUsersInput
+  worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
+}
+
+export type usersCreateOrConnectWithoutUser_preferencesInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutUser_preferencesInput, Prisma.usersUncheckedCreateWithoutUser_preferencesInput>
+}
+
+export type usersUpsertWithoutUser_preferencesInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutUser_preferencesInput, Prisma.usersUncheckedUpdateWithoutUser_preferencesInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutUser_preferencesInput, Prisma.usersUncheckedCreateWithoutUser_preferencesInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutUser_preferencesInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutUser_preferencesInput, Prisma.usersUncheckedUpdateWithoutUser_preferencesInput>
+}
+
+export type usersUpdateWithoutUser_preferencesInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  last_name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -2729,15 +3428,22 @@ export type usersUpdateWithoutWorker_profilesInput = {
   reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUpdateManyWithoutUsersNestedInput
+  worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
 }
 
-export type usersUncheckedUpdateWithoutWorker_profilesInput = {
+export type usersUncheckedUpdateWithoutUser_preferencesInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   last_name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
   profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
@@ -2759,6 +3465,172 @@ export type usersUncheckedUpdateWithoutWorker_profilesInput = {
   reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
   services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
   user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
+}
+
+export type usersCreateWithoutWorker_portfolio_imagesInput = {
+  id?: bigint | number
+  name: string
+  last_name: string
+  email: string
+  password_hash: string
+  phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
+  profile_image?: string | null
+  email_verified_at?: Date | string | null
+  status?: $Enums.users_status
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
+  addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
+  client_profiles?: Prisma.client_profilesCreateNestedOneWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensCreateNestedManyWithoutUsersInput
+  job_requests_job_requests_client_idTousers?: Prisma.job_requestsCreateNestedManyWithoutUsers_job_requests_client_idTousersInput
+  job_requests_job_requests_worker_idTousers?: Prisma.job_requestsCreateNestedManyWithoutUsers_job_requests_worker_idTousersInput
+  messages?: Prisma.messagesCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUsersInput
+  refresh_tokens?: Prisma.refresh_tokensCreateNestedManyWithoutUsersInput
+  reviews_reviews_client_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_client_idTousersInput
+  reviews_reviews_worker_idTousers?: Prisma.reviewsCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
+  services?: Prisma.servicesCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesCreateNestedOneWithoutUsersInput
+  user_roles?: Prisma.user_rolesCreateNestedManyWithoutUsersInput
+  worker_profiles?: Prisma.worker_profilesCreateNestedOneWithoutUsersInput
+}
+
+export type usersUncheckedCreateWithoutWorker_portfolio_imagesInput = {
+  id?: bigint | number
+  name: string
+  last_name: string
+  email: string
+  password_hash: string
+  phone?: string | null
+  birth_date?: Date | string | null
+  bio?: string | null
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
+  profile_image?: string | null
+  email_verified_at?: Date | string | null
+  status?: $Enums.users_status
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  email_validation_status?: string
+  email_validation_reason?: string | null
+  email_validated_at?: Date | string | null
+  addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
+  client_profiles?: Prisma.client_profilesUncheckedCreateNestedOneWithoutUsersInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedCreateNestedManyWithoutUsersInput
+  job_requests_job_requests_client_idTousers?: Prisma.job_requestsUncheckedCreateNestedManyWithoutUsers_job_requests_client_idTousersInput
+  job_requests_job_requests_worker_idTousers?: Prisma.job_requestsUncheckedCreateNestedManyWithoutUsers_job_requests_worker_idTousersInput
+  messages?: Prisma.messagesUncheckedCreateNestedManyWithoutUsersInput
+  notifications?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUsersInput
+  refresh_tokens?: Prisma.refresh_tokensUncheckedCreateNestedManyWithoutUsersInput
+  reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_client_idTousersInput
+  reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedCreateNestedManyWithoutUsers_reviews_worker_idTousersInput
+  services?: Prisma.servicesUncheckedCreateNestedManyWithoutUsersInput
+  user_preferences?: Prisma.user_preferencesUncheckedCreateNestedOneWithoutUsersInput
+  user_roles?: Prisma.user_rolesUncheckedCreateNestedManyWithoutUsersInput
+  worker_profiles?: Prisma.worker_profilesUncheckedCreateNestedOneWithoutUsersInput
+}
+
+export type usersCreateOrConnectWithoutWorker_portfolio_imagesInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutWorker_portfolio_imagesInput, Prisma.usersUncheckedCreateWithoutWorker_portfolio_imagesInput>
+}
+
+export type usersUpsertWithoutWorker_portfolio_imagesInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutWorker_portfolio_imagesInput, Prisma.usersUncheckedUpdateWithoutWorker_portfolio_imagesInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutWorker_portfolio_imagesInput, Prisma.usersUncheckedCreateWithoutWorker_portfolio_imagesInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutWorker_portfolio_imagesInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutWorker_portfolio_imagesInput, Prisma.usersUncheckedUpdateWithoutWorker_portfolio_imagesInput>
+}
+
+export type usersUpdateWithoutWorker_portfolio_imagesInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  last_name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
+  client_profiles?: Prisma.client_profilesUpdateOneWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUpdateManyWithoutUsersNestedInput
+  job_requests_job_requests_client_idTousers?: Prisma.job_requestsUpdateManyWithoutUsers_job_requests_client_idTousersNestedInput
+  job_requests_job_requests_worker_idTousers?: Prisma.job_requestsUpdateManyWithoutUsers_job_requests_worker_idTousersNestedInput
+  messages?: Prisma.messagesUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUsersNestedInput
+  refresh_tokens?: Prisma.refresh_tokensUpdateManyWithoutUsersNestedInput
+  reviews_reviews_client_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
+  reviews_reviews_worker_idTousers?: Prisma.reviewsUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
+  services?: Prisma.servicesUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUpdateOneWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUpdateManyWithoutUsersNestedInput
+  worker_profiles?: Prisma.worker_profilesUpdateOneWithoutUsersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutWorker_portfolio_imagesInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  last_name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  bio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  platform_notifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  searchable_profile?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  profile_image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_verified_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.Enumusers_statusFieldUpdateOperationsInput | $Enums.users_status
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_validation_status?: Prisma.StringFieldUpdateOperationsInput | string
+  email_validation_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_validated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
+  client_profiles?: Prisma.client_profilesUncheckedUpdateOneWithoutUsersNestedInput
+  email_verification_tokens?: Prisma.email_verification_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  job_requests_job_requests_client_idTousers?: Prisma.job_requestsUncheckedUpdateManyWithoutUsers_job_requests_client_idTousersNestedInput
+  job_requests_job_requests_worker_idTousers?: Prisma.job_requestsUncheckedUpdateManyWithoutUsers_job_requests_worker_idTousersNestedInput
+  messages?: Prisma.messagesUncheckedUpdateManyWithoutUsersNestedInput
+  notifications?: Prisma.notificationsUncheckedUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  refresh_tokens?: Prisma.refresh_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  reviews_reviews_client_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_client_idTousersNestedInput
+  reviews_reviews_worker_idTousers?: Prisma.reviewsUncheckedUpdateManyWithoutUsers_reviews_worker_idTousersNestedInput
+  services?: Prisma.servicesUncheckedUpdateManyWithoutUsersNestedInput
+  user_preferences?: Prisma.user_preferencesUncheckedUpdateOneWithoutUsersNestedInput
+  user_roles?: Prisma.user_rolesUncheckedUpdateManyWithoutUsersNestedInput
+  worker_profiles?: Prisma.worker_profilesUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 
@@ -2779,6 +3651,7 @@ export type UsersCountOutputType = {
   reviews_reviews_worker_idTousers: number
   services: number
   user_roles: number
+  worker_portfolio_images: number
 }
 
 export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2794,6 +3667,7 @@ export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   reviews_reviews_worker_idTousers?: boolean | UsersCountOutputTypeCountReviews_reviews_worker_idTousersArgs
   services?: boolean | UsersCountOutputTypeCountServicesArgs
   user_roles?: boolean | UsersCountOutputTypeCountUser_rolesArgs
+  worker_portfolio_images?: boolean | UsersCountOutputTypeCountWorker_portfolio_imagesArgs
 }
 
 /**
@@ -2890,6 +3764,13 @@ export type UsersCountOutputTypeCountUser_rolesArgs<ExtArgs extends runtime.Type
   where?: Prisma.user_rolesWhereInput
 }
 
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountWorker_portfolio_imagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.worker_portfolio_imagesWhereInput
+}
+
 
 export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2898,6 +3779,11 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   email?: boolean
   password_hash?: boolean
   phone?: boolean
+  birth_date?: boolean
+  bio?: boolean
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: boolean
   email_verified_at?: boolean
   status?: boolean
@@ -2918,7 +3804,9 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   reviews_reviews_client_idTousers?: boolean | Prisma.users$reviews_reviews_client_idTousersArgs<ExtArgs>
   reviews_reviews_worker_idTousers?: boolean | Prisma.users$reviews_reviews_worker_idTousersArgs<ExtArgs>
   services?: boolean | Prisma.users$servicesArgs<ExtArgs>
+  user_preferences?: boolean | Prisma.users$user_preferencesArgs<ExtArgs>
   user_roles?: boolean | Prisma.users$user_rolesArgs<ExtArgs>
+  worker_portfolio_images?: boolean | Prisma.users$worker_portfolio_imagesArgs<ExtArgs>
   worker_profiles?: boolean | Prisma.users$worker_profilesArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
@@ -2932,6 +3820,11 @@ export type usersSelectScalar = {
   email?: boolean
   password_hash?: boolean
   phone?: boolean
+  birth_date?: boolean
+  bio?: boolean
+  email_notifications?: boolean
+  platform_notifications?: boolean
+  searchable_profile?: boolean
   profile_image?: boolean
   email_verified_at?: boolean
   status?: boolean
@@ -2942,7 +3835,7 @@ export type usersSelectScalar = {
   email_validated_at?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "last_name" | "email" | "password_hash" | "phone" | "profile_image" | "email_verified_at" | "status" | "created_at" | "updated_at" | "email_validation_status" | "email_validation_reason" | "email_validated_at", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "last_name" | "email" | "password_hash" | "phone" | "birth_date" | "bio" | "email_notifications" | "platform_notifications" | "searchable_profile" | "profile_image" | "email_verified_at" | "status" | "created_at" | "updated_at" | "email_validation_status" | "email_validation_reason" | "email_validated_at", ExtArgs["result"]["users"]>
 export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   addresses?: boolean | Prisma.users$addressesArgs<ExtArgs>
   client_profiles?: boolean | Prisma.users$client_profilesArgs<ExtArgs>
@@ -2956,7 +3849,9 @@ export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   reviews_reviews_client_idTousers?: boolean | Prisma.users$reviews_reviews_client_idTousersArgs<ExtArgs>
   reviews_reviews_worker_idTousers?: boolean | Prisma.users$reviews_reviews_worker_idTousersArgs<ExtArgs>
   services?: boolean | Prisma.users$servicesArgs<ExtArgs>
+  user_preferences?: boolean | Prisma.users$user_preferencesArgs<ExtArgs>
   user_roles?: boolean | Prisma.users$user_rolesArgs<ExtArgs>
+  worker_portfolio_images?: boolean | Prisma.users$worker_portfolio_imagesArgs<ExtArgs>
   worker_profiles?: boolean | Prisma.users$worker_profilesArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -2976,7 +3871,9 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     reviews_reviews_client_idTousers: Prisma.$reviewsPayload<ExtArgs>[]
     reviews_reviews_worker_idTousers: Prisma.$reviewsPayload<ExtArgs>[]
     services: Prisma.$servicesPayload<ExtArgs>[]
+    user_preferences: Prisma.$user_preferencesPayload<ExtArgs> | null
     user_roles: Prisma.$user_rolesPayload<ExtArgs>[]
+    worker_portfolio_images: Prisma.$worker_portfolio_imagesPayload<ExtArgs>[]
     worker_profiles: Prisma.$worker_profilesPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2986,6 +3883,11 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     email: string
     password_hash: string
     phone: string | null
+    birth_date: Date | null
+    bio: string | null
+    email_notifications: boolean
+    platform_notifications: boolean
+    searchable_profile: boolean
     profile_image: string | null
     email_verified_at: Date | null
     status: $Enums.users_status
@@ -3346,7 +4248,9 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
   reviews_reviews_client_idTousers<T extends Prisma.users$reviews_reviews_client_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$reviews_reviews_client_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$reviewsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews_reviews_worker_idTousers<T extends Prisma.users$reviews_reviews_worker_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$reviews_reviews_worker_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$reviewsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   services<T extends Prisma.users$servicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$servicesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  user_preferences<T extends Prisma.users$user_preferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$user_preferencesArgs<ExtArgs>>): Prisma.Prisma__user_preferencesClient<runtime.Types.Result.GetResult<Prisma.$user_preferencesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user_roles<T extends Prisma.users$user_rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$user_rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$user_rolesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  worker_portfolio_images<T extends Prisma.users$worker_portfolio_imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$worker_portfolio_imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$worker_portfolio_imagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   worker_profiles<T extends Prisma.users$worker_profilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$worker_profilesArgs<ExtArgs>>): Prisma.Prisma__worker_profilesClient<runtime.Types.Result.GetResult<Prisma.$worker_profilesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -3383,6 +4287,11 @@ export interface usersFieldRefs {
   readonly email: Prisma.FieldRef<"users", 'String'>
   readonly password_hash: Prisma.FieldRef<"users", 'String'>
   readonly phone: Prisma.FieldRef<"users", 'String'>
+  readonly birth_date: Prisma.FieldRef<"users", 'DateTime'>
+  readonly bio: Prisma.FieldRef<"users", 'String'>
+  readonly email_notifications: Prisma.FieldRef<"users", 'Boolean'>
+  readonly platform_notifications: Prisma.FieldRef<"users", 'Boolean'>
+  readonly searchable_profile: Prisma.FieldRef<"users", 'Boolean'>
   readonly profile_image: Prisma.FieldRef<"users", 'String'>
   readonly email_verified_at: Prisma.FieldRef<"users", 'DateTime'>
   readonly status: Prisma.FieldRef<"users", 'users_status'>
@@ -4022,6 +4931,25 @@ export type users$servicesArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * users.user_preferences
+ */
+export type users$user_preferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the user_preferences
+   */
+  select?: Prisma.user_preferencesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the user_preferences
+   */
+  omit?: Prisma.user_preferencesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.user_preferencesInclude<ExtArgs> | null
+  where?: Prisma.user_preferencesWhereInput
+}
+
+/**
  * users.user_roles
  */
 export type users$user_rolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4043,6 +4971,30 @@ export type users$user_rolesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.User_rolesScalarFieldEnum | Prisma.User_rolesScalarFieldEnum[]
+}
+
+/**
+ * users.worker_portfolio_images
+ */
+export type users$worker_portfolio_imagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the worker_portfolio_images
+   */
+  select?: Prisma.worker_portfolio_imagesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the worker_portfolio_images
+   */
+  omit?: Prisma.worker_portfolio_imagesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.worker_portfolio_imagesInclude<ExtArgs> | null
+  where?: Prisma.worker_portfolio_imagesWhereInput
+  orderBy?: Prisma.worker_portfolio_imagesOrderByWithRelationInput | Prisma.worker_portfolio_imagesOrderByWithRelationInput[]
+  cursor?: Prisma.worker_portfolio_imagesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Worker_portfolio_imagesScalarFieldEnum | Prisma.Worker_portfolio_imagesScalarFieldEnum[]
 }
 
 /**

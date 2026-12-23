@@ -31,7 +31,10 @@ Crea un archivo `.env` en la raíz a partir de este ejemplo. Sustituye los marca
 ```dotenv
 PORT=3000
 FRONTEND_URL="http://localhost:5173"
+FRONTEND_ORIGINS="http://localhost:5173"
 DATABASE_URL="mysql://USUARIO:CONTRASENA@localhost:3306/infotrabajos_db"
+TURNSTILE_SECRET_KEY=""
+TURNSTILE_ALLOWED_HOSTNAMES="localhost"
 
 JWT_ACCESS_SECRET="reemplazar-con-un-secreto-aleatorio-de-al-menos-32-bytes"
 JWT_ACCESS_EXPIRES_IN=15m
@@ -51,6 +54,10 @@ GMAIL_SENDER=""
 OBSERVE_APP_KEY=""
 OBSERVE_APP_SECRET=""
 ```
+
+`FRONTEND_URL` es la URL base única del frontend y se usa para formar enlaces de verificación por correo. `FRONTEND_ORIGINS` acepta los orígenes autorizados por CORS, separados por comas. En desarrollo local usa `localhost`; al desplegar, configura el origen del frontend del servidor.
+
+`TURNSTILE_SECRET_KEY` debe contener la clave secreta del widget de Cloudflare. `TURNSTILE_ALLOWED_HOSTNAMES` acepta los hostnames exactos devueltos por Turnstile, separados por comas; no incluyas esquema ni puerto. En local usa `localhost`; en el servidor, agrega el hostname real también en **Hostname Management** del widget de Cloudflare.
 
 `DEBOUNCE_MOCK_RESULT` acepta `Safe to Send`, `Risky`, `Invalid` o `Unknown`. Con `DEBOUNCE_ENABLED=false`, el registro no consulta el servicio externo y utiliza ese resultado simulado; el valor predeterminado del código es `Safe to Send`. Configura `DEBOUNCE_ENABLED=true` y una clave válida para validar con DeBounce.
 

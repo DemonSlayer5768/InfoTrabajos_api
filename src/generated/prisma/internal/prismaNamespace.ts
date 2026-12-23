@@ -414,7 +414,9 @@ export const ModelName = {
   services: 'services',
   user_roles: 'user_roles',
   users: 'users',
-  worker_profiles: 'worker_profiles'
+  worker_profiles: 'worker_profiles',
+  user_preferences: 'user_preferences',
+  worker_portfolio_images: 'worker_portfolio_images'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -430,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "addresses" | "categories" | "client_profiles" | "conversations" | "email_templates" | "email_verification_tokens" | "job_requests" | "messages" | "notifications" | "password_reset_tokens" | "refresh_tokens" | "reviews" | "roles" | "service_images" | "services" | "user_roles" | "users" | "worker_profiles"
+    modelProps: "addresses" | "categories" | "client_profiles" | "conversations" | "email_templates" | "email_verification_tokens" | "job_requests" | "messages" | "notifications" | "password_reset_tokens" | "refresh_tokens" | "reviews" | "roles" | "service_images" | "services" | "user_roles" | "users" | "worker_profiles" | "user_preferences" | "worker_portfolio_images"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1622,6 +1624,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    user_preferences: {
+      payload: Prisma.$user_preferencesPayload<ExtArgs>
+      fields: Prisma.user_preferencesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.user_preferencesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$user_preferencesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.user_preferencesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$user_preferencesPayload>
+        }
+        findFirst: {
+          args: Prisma.user_preferencesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$user_preferencesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.user_preferencesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$user_preferencesPayload>
+        }
+        findMany: {
+          args: Prisma.user_preferencesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$user_preferencesPayload>[]
+        }
+        create: {
+          args: Prisma.user_preferencesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$user_preferencesPayload>
+        }
+        createMany: {
+          args: Prisma.user_preferencesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.user_preferencesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$user_preferencesPayload>
+        }
+        update: {
+          args: Prisma.user_preferencesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$user_preferencesPayload>
+        }
+        deleteMany: {
+          args: Prisma.user_preferencesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.user_preferencesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.user_preferencesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$user_preferencesPayload>
+        }
+        aggregate: {
+          args: Prisma.User_preferencesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUser_preferences>
+        }
+        groupBy: {
+          args: Prisma.user_preferencesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.User_preferencesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.user_preferencesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.User_preferencesCountAggregateOutputType> | number
+        }
+      }
+    }
+    worker_portfolio_images: {
+      payload: Prisma.$worker_portfolio_imagesPayload<ExtArgs>
+      fields: Prisma.worker_portfolio_imagesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.worker_portfolio_imagesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$worker_portfolio_imagesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.worker_portfolio_imagesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$worker_portfolio_imagesPayload>
+        }
+        findFirst: {
+          args: Prisma.worker_portfolio_imagesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$worker_portfolio_imagesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.worker_portfolio_imagesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$worker_portfolio_imagesPayload>
+        }
+        findMany: {
+          args: Prisma.worker_portfolio_imagesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$worker_portfolio_imagesPayload>[]
+        }
+        create: {
+          args: Prisma.worker_portfolio_imagesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$worker_portfolio_imagesPayload>
+        }
+        createMany: {
+          args: Prisma.worker_portfolio_imagesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.worker_portfolio_imagesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$worker_portfolio_imagesPayload>
+        }
+        update: {
+          args: Prisma.worker_portfolio_imagesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$worker_portfolio_imagesPayload>
+        }
+        deleteMany: {
+          args: Prisma.worker_portfolio_imagesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.worker_portfolio_imagesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.worker_portfolio_imagesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$worker_portfolio_imagesPayload>
+        }
+        aggregate: {
+          args: Prisma.Worker_portfolio_imagesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWorker_portfolio_images>
+        }
+        groupBy: {
+          args: Prisma.worker_portfolio_imagesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Worker_portfolio_imagesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.worker_portfolio_imagesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Worker_portfolio_imagesCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1877,6 +2011,11 @@ export const UsersScalarFieldEnum = {
   email: 'email',
   password_hash: 'password_hash',
   phone: 'phone',
+  birth_date: 'birth_date',
+  bio: 'bio',
+  email_notifications: 'email_notifications',
+  platform_notifications: 'platform_notifications',
+  searchable_profile: 'searchable_profile',
   profile_image: 'profile_image',
   email_verified_at: 'email_verified_at',
   status: 'status',
@@ -1896,6 +2035,12 @@ export const Worker_profilesScalarFieldEnum = {
   description: 'description',
   experience_years: 'experience_years',
   occupation: 'occupation',
+  specialty: 'specialty',
+  base_rate: 'base_rate',
+  base_rate_unit: 'base_rate_unit',
+  coverage_city: 'coverage_city',
+  coverage_radius_km: 'coverage_radius_km',
+  coverage_notes: 'coverage_notes',
   availability: 'availability',
   average_rating: 'average_rating',
   total_reviews: 'total_reviews',
@@ -1907,20 +2052,36 @@ export const Worker_profilesScalarFieldEnum = {
 export type Worker_profilesScalarFieldEnum = (typeof Worker_profilesScalarFieldEnum)[keyof typeof Worker_profilesScalarFieldEnum]
 
 
+export const User_preferencesScalarFieldEnum = {
+  user_id: 'user_id',
+  email_notifications: 'email_notifications',
+  platform_notifications: 'platform_notifications',
+  searchable_profile: 'searchable_profile',
+  theme: 'theme',
+  updated_at: 'updated_at'
+} as const
+
+export type User_preferencesScalarFieldEnum = (typeof User_preferencesScalarFieldEnum)[keyof typeof User_preferencesScalarFieldEnum]
+
+
+export const Worker_portfolio_imagesScalarFieldEnum = {
+  id: 'id',
+  worker_id: 'worker_id',
+  image_url: 'image_url',
+  caption: 'caption',
+  position: 'position',
+  created_at: 'created_at'
+} as const
+
+export type Worker_portfolio_imagesScalarFieldEnum = (typeof Worker_portfolio_imagesScalarFieldEnum)[keyof typeof Worker_portfolio_imagesScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
-
-
-export const NullableJsonNullValueInput = {
-  DbNull: DbNull,
-  JsonNull: JsonNull
-} as const
-
-export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const NullsOrder = {
@@ -1956,29 +2117,13 @@ export const categoriesOrderByRelevanceFieldEnum = {
 export type categoriesOrderByRelevanceFieldEnum = (typeof categoriesOrderByRelevanceFieldEnum)[keyof typeof categoriesOrderByRelevanceFieldEnum]
 
 
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
 export const email_templatesOrderByRelevanceFieldEnum = {
   template_key: 'template_key',
   name: 'name',
   subject: 'subject',
   html_body: 'html_body',
   text_body: 'text_body',
+  variables: 'variables',
   locale: 'locale'
 } as const
 
@@ -2067,6 +2212,7 @@ export const usersOrderByRelevanceFieldEnum = {
   email: 'email',
   password_hash: 'password_hash',
   phone: 'phone',
+  bio: 'bio',
   profile_image: 'profile_image',
   email_validation_status: 'email_validation_status',
   email_validation_reason: 'email_validation_reason'
@@ -2077,10 +2223,29 @@ export type usersOrderByRelevanceFieldEnum = (typeof usersOrderByRelevanceFieldE
 
 export const worker_profilesOrderByRelevanceFieldEnum = {
   description: 'description',
-  occupation: 'occupation'
+  occupation: 'occupation',
+  specialty: 'specialty',
+  base_rate_unit: 'base_rate_unit',
+  coverage_city: 'coverage_city',
+  coverage_notes: 'coverage_notes'
 } as const
 
 export type worker_profilesOrderByRelevanceFieldEnum = (typeof worker_profilesOrderByRelevanceFieldEnum)[keyof typeof worker_profilesOrderByRelevanceFieldEnum]
+
+
+export const user_preferencesOrderByRelevanceFieldEnum = {
+  theme: 'theme'
+} as const
+
+export type user_preferencesOrderByRelevanceFieldEnum = (typeof user_preferencesOrderByRelevanceFieldEnum)[keyof typeof user_preferencesOrderByRelevanceFieldEnum]
+
+
+export const worker_portfolio_imagesOrderByRelevanceFieldEnum = {
+  image_url: 'image_url',
+  caption: 'caption'
+} as const
+
+export type worker_portfolio_imagesOrderByRelevanceFieldEnum = (typeof worker_portfolio_imagesOrderByRelevanceFieldEnum)[keyof typeof worker_portfolio_imagesOrderByRelevanceFieldEnum]
 
 
 
@@ -2121,20 +2286,6 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2355,6 +2506,8 @@ export type GlobalOmitConfig = {
   user_roles?: Prisma.user_rolesOmit
   users?: Prisma.usersOmit
   worker_profiles?: Prisma.worker_profilesOmit
+  user_preferences?: Prisma.user_preferencesOmit
+  worker_portfolio_images?: Prisma.worker_portfolio_imagesOmit
 }
 
 /* Types for Logging */

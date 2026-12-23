@@ -62,22 +62,18 @@ model conversations {
 }
 
 model email_templates {
-  id           BigInt @id @default(autoincrement()) @db.UnsignedBigInt
-  template_key String @db.VarChar(100)
-  name         String @db.VarChar(150)
-  subject      String @db.VarChar(255)
-
-  html_body String  @db.LongText
-  text_body String? @db.LongText
-
-  variables Json?
-
-  locale    String  @default("es-MX") @db.VarChar(10)
-  is_active Boolean @default(true)
-  version   Int     @default(1) @db.UnsignedInt
-
-  created_at DateTime @default(now()) @db.DateTime(0)
-  updated_at DateTime @updatedAt @db.DateTime(0)
+  id           BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  template_key String   @db.VarChar(100)
+  name         String   @db.VarChar(150)
+  subject      String   @db.VarChar(255)
+  html_body    String   @db.LongText
+  text_body    String?  @db.LongText
+  variables    String?  @db.LongText
+  locale       String   @default("es-MX") @db.VarChar(10)
+  is_active    Boolean  @default(true)
+  version      Int      @default(1) @db.UnsignedInt
+  created_at   DateTime @default(now()) @db.DateTime(0)
+  updated_at   DateTime @default(now()) @updatedAt @db.DateTime(0)
 
   @@unique([template_key, locale], map: "uk_email_templates_key_locale")
   @@index([is_active], map: "idx_email_templates_active")
@@ -247,6 +243,11 @@ model users {
   email                                      String                      @unique(map: "email") @db.VarChar(150)
   password_hash                              String                      @db.VarChar(255)
   phone                                      String?                     @db.VarChar(20)
+  birth_date                                 DateTime?                   @db.Date
+  bio                                        String?                     @db.VarChar(280)
+  email_notifications                        Boolean                     @default(true)
+  platform_notifications                     Boolean                     @default(true)
+  searchable_profile                         Boolean                     @default(true)
   profile_image                              String?                     @db.VarChar(500)
   email_verified_at                          DateTime?                   @db.DateTime(0)
   status                                     users_status                @default(PENDING)
@@ -267,23 +268,53 @@ model users {
   reviews_reviews_client_idTousers           reviews[]                   @relation("reviews_client_idTousers")
   reviews_reviews_worker_idTousers           reviews[]                   @relation("reviews_worker_idTousers")
   services                                   services[]
+  user_preferences                           user_preferences?
   user_roles                                 user_roles[]
+  worker_portfolio_images                    worker_portfolio_images[]
   worker_profiles                            worker_profiles?
 }
 
 model worker_profiles {
-  id               BigInt                        @id @default(autoincrement()) @db.UnsignedBigInt
-  user_id          BigInt                        @unique(map: "user_id") @db.UnsignedBigInt
-  description      String?                       @db.Text
-  experience_years Int?                          @default(0) @db.UnsignedSmallInt
-  occupation       String?                       @db.VarChar(120)
-  availability     worker_profiles_availability? @default(AVAILABLE)
-  average_rating   Decimal?                      @default(0.00) @db.Decimal(3, 2)
-  total_reviews    Int?                          @default(0) @db.UnsignedInt
-  verified         Boolean?                      @default(false)
-  created_at       DateTime?                     @default(now()) @db.Timestamp(0)
-  updated_at       DateTime?                     @default(now()) @db.Timestamp(0)
-  users            users                         @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_worker_profiles_user")
+  id                 BigInt                        @id @default(autoincrement()) @db.UnsignedBigInt
+  user_id            BigInt                        @unique(map: "user_id") @db.UnsignedBigInt
+  description        String?                       @db.Text
+  experience_years   Int?                          @default(0) @db.UnsignedSmallInt
+  occupation         String?                       @db.VarChar(120)
+  specialty          String?                       @db.VarChar(120)
+  base_rate          Decimal?                      @db.Decimal(10, 2)
+  base_rate_unit     String?                       @db.VarChar(20)
+  coverage_city      String?                       @db.VarChar(100)
+  coverage_radius_km Int?                          @db.UnsignedSmallInt
+  coverage_notes     String?                       @db.VarChar(200)
+  availability       worker_profiles_availability? @default(AVAILABLE)
+  average_rating     Decimal?                      @default(0.00) @db.Decimal(3, 2)
+  total_reviews      Int?                          @default(0) @db.UnsignedInt
+  verified           Boolean?                      @default(false)
+  created_at         DateTime?                     @default(now()) @db.Timestamp(0)
+  updated_at         DateTime?                     @default(now()) @db.Timestamp(0)
+  users              users                         @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_worker_profiles_user")
+}
+
+model user_preferences {
+  user_id                BigInt    @id @db.UnsignedBigInt
+  email_notifications    Boolean   @default(true)
+  platform_notifications Boolean   @default(true)
+  searchable_profile     Boolean   @default(true)
+  theme                  String?   @db.VarChar(20)
+  updated_at             DateTime? @default(now()) @db.DateTime(0)
+  users                  users     @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_user_preferences_user")
+}
+
+model worker_portfolio_images {
+  id         BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  worker_id  BigInt    @db.UnsignedBigInt
+  image_url  String    @db.VarChar(500)
+  caption    String?   @db.VarChar(200)
+  position   Int?      @default(0) @db.UnsignedSmallInt
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  users      users     @relation(fields: [worker_id], references: [id], onDelete: Cascade, onUpdate: Restrict, map: "fk_worker_portfolio_user")
+
+  @@index([worker_id, position], map: "idx_worker_portfolio_worker")
 }
 
 enum worker_profiles_availability {

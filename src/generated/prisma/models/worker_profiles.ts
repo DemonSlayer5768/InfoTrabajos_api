@@ -30,6 +30,8 @@ export type Worker_profilesAvgAggregateOutputType = {
   id: number | null
   user_id: number | null
   experience_years: number | null
+  base_rate: runtime.Decimal | null
+  coverage_radius_km: number | null
   average_rating: runtime.Decimal | null
   total_reviews: number | null
 }
@@ -38,6 +40,8 @@ export type Worker_profilesSumAggregateOutputType = {
   id: bigint | null
   user_id: bigint | null
   experience_years: number | null
+  base_rate: runtime.Decimal | null
+  coverage_radius_km: number | null
   average_rating: runtime.Decimal | null
   total_reviews: number | null
 }
@@ -48,6 +52,12 @@ export type Worker_profilesMinAggregateOutputType = {
   description: string | null
   experience_years: number | null
   occupation: string | null
+  specialty: string | null
+  base_rate: runtime.Decimal | null
+  base_rate_unit: string | null
+  coverage_city: string | null
+  coverage_radius_km: number | null
+  coverage_notes: string | null
   availability: $Enums.worker_profiles_availability | null
   average_rating: runtime.Decimal | null
   total_reviews: number | null
@@ -62,6 +72,12 @@ export type Worker_profilesMaxAggregateOutputType = {
   description: string | null
   experience_years: number | null
   occupation: string | null
+  specialty: string | null
+  base_rate: runtime.Decimal | null
+  base_rate_unit: string | null
+  coverage_city: string | null
+  coverage_radius_km: number | null
+  coverage_notes: string | null
   availability: $Enums.worker_profiles_availability | null
   average_rating: runtime.Decimal | null
   total_reviews: number | null
@@ -76,6 +92,12 @@ export type Worker_profilesCountAggregateOutputType = {
   description: number
   experience_years: number
   occupation: number
+  specialty: number
+  base_rate: number
+  base_rate_unit: number
+  coverage_city: number
+  coverage_radius_km: number
+  coverage_notes: number
   availability: number
   average_rating: number
   total_reviews: number
@@ -90,6 +112,8 @@ export type Worker_profilesAvgAggregateInputType = {
   id?: true
   user_id?: true
   experience_years?: true
+  base_rate?: true
+  coverage_radius_km?: true
   average_rating?: true
   total_reviews?: true
 }
@@ -98,6 +122,8 @@ export type Worker_profilesSumAggregateInputType = {
   id?: true
   user_id?: true
   experience_years?: true
+  base_rate?: true
+  coverage_radius_km?: true
   average_rating?: true
   total_reviews?: true
 }
@@ -108,6 +134,12 @@ export type Worker_profilesMinAggregateInputType = {
   description?: true
   experience_years?: true
   occupation?: true
+  specialty?: true
+  base_rate?: true
+  base_rate_unit?: true
+  coverage_city?: true
+  coverage_radius_km?: true
+  coverage_notes?: true
   availability?: true
   average_rating?: true
   total_reviews?: true
@@ -122,6 +154,12 @@ export type Worker_profilesMaxAggregateInputType = {
   description?: true
   experience_years?: true
   occupation?: true
+  specialty?: true
+  base_rate?: true
+  base_rate_unit?: true
+  coverage_city?: true
+  coverage_radius_km?: true
+  coverage_notes?: true
   availability?: true
   average_rating?: true
   total_reviews?: true
@@ -136,6 +174,12 @@ export type Worker_profilesCountAggregateInputType = {
   description?: true
   experience_years?: true
   occupation?: true
+  specialty?: true
+  base_rate?: true
+  base_rate_unit?: true
+  coverage_city?: true
+  coverage_radius_km?: true
+  coverage_notes?: true
   availability?: true
   average_rating?: true
   total_reviews?: true
@@ -237,6 +281,12 @@ export type Worker_profilesGroupByOutputType = {
   description: string | null
   experience_years: number | null
   occupation: string | null
+  specialty: string | null
+  base_rate: runtime.Decimal | null
+  base_rate_unit: string | null
+  coverage_city: string | null
+  coverage_radius_km: number | null
+  coverage_notes: string | null
   availability: $Enums.worker_profiles_availability | null
   average_rating: runtime.Decimal | null
   total_reviews: number | null
@@ -274,6 +324,12 @@ export type worker_profilesWhereInput = {
   description?: Prisma.StringNullableFilter<"worker_profiles"> | string | null
   experience_years?: Prisma.IntNullableFilter<"worker_profiles"> | number | null
   occupation?: Prisma.StringNullableFilter<"worker_profiles"> | string | null
+  specialty?: Prisma.StringNullableFilter<"worker_profiles"> | string | null
+  base_rate?: Prisma.DecimalNullableFilter<"worker_profiles"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: Prisma.StringNullableFilter<"worker_profiles"> | string | null
+  coverage_city?: Prisma.StringNullableFilter<"worker_profiles"> | string | null
+  coverage_radius_km?: Prisma.IntNullableFilter<"worker_profiles"> | number | null
+  coverage_notes?: Prisma.StringNullableFilter<"worker_profiles"> | string | null
   availability?: Prisma.Enumworker_profiles_availabilityNullableFilter<"worker_profiles"> | $Enums.worker_profiles_availability | null
   average_rating?: Prisma.DecimalNullableFilter<"worker_profiles"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: Prisma.IntNullableFilter<"worker_profiles"> | number | null
@@ -289,6 +345,12 @@ export type worker_profilesOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   experience_years?: Prisma.SortOrderInput | Prisma.SortOrder
   occupation?: Prisma.SortOrderInput | Prisma.SortOrder
+  specialty?: Prisma.SortOrderInput | Prisma.SortOrder
+  base_rate?: Prisma.SortOrderInput | Prisma.SortOrder
+  base_rate_unit?: Prisma.SortOrderInput | Prisma.SortOrder
+  coverage_city?: Prisma.SortOrderInput | Prisma.SortOrder
+  coverage_radius_km?: Prisma.SortOrderInput | Prisma.SortOrder
+  coverage_notes?: Prisma.SortOrderInput | Prisma.SortOrder
   availability?: Prisma.SortOrderInput | Prisma.SortOrder
   average_rating?: Prisma.SortOrderInput | Prisma.SortOrder
   total_reviews?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -308,6 +370,12 @@ export type worker_profilesWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"worker_profiles"> | string | null
   experience_years?: Prisma.IntNullableFilter<"worker_profiles"> | number | null
   occupation?: Prisma.StringNullableFilter<"worker_profiles"> | string | null
+  specialty?: Prisma.StringNullableFilter<"worker_profiles"> | string | null
+  base_rate?: Prisma.DecimalNullableFilter<"worker_profiles"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: Prisma.StringNullableFilter<"worker_profiles"> | string | null
+  coverage_city?: Prisma.StringNullableFilter<"worker_profiles"> | string | null
+  coverage_radius_km?: Prisma.IntNullableFilter<"worker_profiles"> | number | null
+  coverage_notes?: Prisma.StringNullableFilter<"worker_profiles"> | string | null
   availability?: Prisma.Enumworker_profiles_availabilityNullableFilter<"worker_profiles"> | $Enums.worker_profiles_availability | null
   average_rating?: Prisma.DecimalNullableFilter<"worker_profiles"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: Prisma.IntNullableFilter<"worker_profiles"> | number | null
@@ -323,6 +391,12 @@ export type worker_profilesOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   experience_years?: Prisma.SortOrderInput | Prisma.SortOrder
   occupation?: Prisma.SortOrderInput | Prisma.SortOrder
+  specialty?: Prisma.SortOrderInput | Prisma.SortOrder
+  base_rate?: Prisma.SortOrderInput | Prisma.SortOrder
+  base_rate_unit?: Prisma.SortOrderInput | Prisma.SortOrder
+  coverage_city?: Prisma.SortOrderInput | Prisma.SortOrder
+  coverage_radius_km?: Prisma.SortOrderInput | Prisma.SortOrder
+  coverage_notes?: Prisma.SortOrderInput | Prisma.SortOrder
   availability?: Prisma.SortOrderInput | Prisma.SortOrder
   average_rating?: Prisma.SortOrderInput | Prisma.SortOrder
   total_reviews?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -345,6 +419,12 @@ export type worker_profilesScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"worker_profiles"> | string | null
   experience_years?: Prisma.IntNullableWithAggregatesFilter<"worker_profiles"> | number | null
   occupation?: Prisma.StringNullableWithAggregatesFilter<"worker_profiles"> | string | null
+  specialty?: Prisma.StringNullableWithAggregatesFilter<"worker_profiles"> | string | null
+  base_rate?: Prisma.DecimalNullableWithAggregatesFilter<"worker_profiles"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: Prisma.StringNullableWithAggregatesFilter<"worker_profiles"> | string | null
+  coverage_city?: Prisma.StringNullableWithAggregatesFilter<"worker_profiles"> | string | null
+  coverage_radius_km?: Prisma.IntNullableWithAggregatesFilter<"worker_profiles"> | number | null
+  coverage_notes?: Prisma.StringNullableWithAggregatesFilter<"worker_profiles"> | string | null
   availability?: Prisma.Enumworker_profiles_availabilityNullableWithAggregatesFilter<"worker_profiles"> | $Enums.worker_profiles_availability | null
   average_rating?: Prisma.DecimalNullableWithAggregatesFilter<"worker_profiles"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: Prisma.IntNullableWithAggregatesFilter<"worker_profiles"> | number | null
@@ -358,6 +438,12 @@ export type worker_profilesCreateInput = {
   description?: string | null
   experience_years?: number | null
   occupation?: string | null
+  specialty?: string | null
+  base_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: string | null
+  coverage_city?: string | null
+  coverage_radius_km?: number | null
+  coverage_notes?: string | null
   availability?: $Enums.worker_profiles_availability | null
   average_rating?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: number | null
@@ -373,6 +459,12 @@ export type worker_profilesUncheckedCreateInput = {
   description?: string | null
   experience_years?: number | null
   occupation?: string | null
+  specialty?: string | null
+  base_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: string | null
+  coverage_city?: string | null
+  coverage_radius_km?: number | null
+  coverage_notes?: string | null
   availability?: $Enums.worker_profiles_availability | null
   average_rating?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: number | null
@@ -386,6 +478,12 @@ export type worker_profilesUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experience_years?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   occupation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  base_rate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverage_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverage_radius_km?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  coverage_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   availability?: Prisma.NullableEnumworker_profiles_availabilityFieldUpdateOperationsInput | $Enums.worker_profiles_availability | null
   average_rating?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -401,6 +499,12 @@ export type worker_profilesUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experience_years?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   occupation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  base_rate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverage_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverage_radius_km?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  coverage_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   availability?: Prisma.NullableEnumworker_profiles_availabilityFieldUpdateOperationsInput | $Enums.worker_profiles_availability | null
   average_rating?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -415,6 +519,12 @@ export type worker_profilesCreateManyInput = {
   description?: string | null
   experience_years?: number | null
   occupation?: string | null
+  specialty?: string | null
+  base_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: string | null
+  coverage_city?: string | null
+  coverage_radius_km?: number | null
+  coverage_notes?: string | null
   availability?: $Enums.worker_profiles_availability | null
   average_rating?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: number | null
@@ -428,6 +538,12 @@ export type worker_profilesUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experience_years?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   occupation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  base_rate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverage_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverage_radius_km?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  coverage_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   availability?: Prisma.NullableEnumworker_profiles_availabilityFieldUpdateOperationsInput | $Enums.worker_profiles_availability | null
   average_rating?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -442,6 +558,12 @@ export type worker_profilesUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experience_years?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   occupation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  base_rate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverage_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverage_radius_km?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  coverage_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   availability?: Prisma.NullableEnumworker_profiles_availabilityFieldUpdateOperationsInput | $Enums.worker_profiles_availability | null
   average_rating?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -467,6 +589,12 @@ export type worker_profilesCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   experience_years?: Prisma.SortOrder
   occupation?: Prisma.SortOrder
+  specialty?: Prisma.SortOrder
+  base_rate?: Prisma.SortOrder
+  base_rate_unit?: Prisma.SortOrder
+  coverage_city?: Prisma.SortOrder
+  coverage_radius_km?: Prisma.SortOrder
+  coverage_notes?: Prisma.SortOrder
   availability?: Prisma.SortOrder
   average_rating?: Prisma.SortOrder
   total_reviews?: Prisma.SortOrder
@@ -479,6 +607,8 @@ export type worker_profilesAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   experience_years?: Prisma.SortOrder
+  base_rate?: Prisma.SortOrder
+  coverage_radius_km?: Prisma.SortOrder
   average_rating?: Prisma.SortOrder
   total_reviews?: Prisma.SortOrder
 }
@@ -489,6 +619,12 @@ export type worker_profilesMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   experience_years?: Prisma.SortOrder
   occupation?: Prisma.SortOrder
+  specialty?: Prisma.SortOrder
+  base_rate?: Prisma.SortOrder
+  base_rate_unit?: Prisma.SortOrder
+  coverage_city?: Prisma.SortOrder
+  coverage_radius_km?: Prisma.SortOrder
+  coverage_notes?: Prisma.SortOrder
   availability?: Prisma.SortOrder
   average_rating?: Prisma.SortOrder
   total_reviews?: Prisma.SortOrder
@@ -503,6 +639,12 @@ export type worker_profilesMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   experience_years?: Prisma.SortOrder
   occupation?: Prisma.SortOrder
+  specialty?: Prisma.SortOrder
+  base_rate?: Prisma.SortOrder
+  base_rate_unit?: Prisma.SortOrder
+  coverage_city?: Prisma.SortOrder
+  coverage_radius_km?: Prisma.SortOrder
+  coverage_notes?: Prisma.SortOrder
   availability?: Prisma.SortOrder
   average_rating?: Prisma.SortOrder
   total_reviews?: Prisma.SortOrder
@@ -515,6 +657,8 @@ export type worker_profilesSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   experience_years?: Prisma.SortOrder
+  base_rate?: Prisma.SortOrder
+  coverage_radius_km?: Prisma.SortOrder
   average_rating?: Prisma.SortOrder
   total_reviews?: Prisma.SortOrder
 }
@@ -560,6 +704,12 @@ export type worker_profilesCreateWithoutUsersInput = {
   description?: string | null
   experience_years?: number | null
   occupation?: string | null
+  specialty?: string | null
+  base_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: string | null
+  coverage_city?: string | null
+  coverage_radius_km?: number | null
+  coverage_notes?: string | null
   availability?: $Enums.worker_profiles_availability | null
   average_rating?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: number | null
@@ -573,6 +723,12 @@ export type worker_profilesUncheckedCreateWithoutUsersInput = {
   description?: string | null
   experience_years?: number | null
   occupation?: string | null
+  specialty?: string | null
+  base_rate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: string | null
+  coverage_city?: string | null
+  coverage_radius_km?: number | null
+  coverage_notes?: string | null
   availability?: $Enums.worker_profiles_availability | null
   average_rating?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: number | null
@@ -602,6 +758,12 @@ export type worker_profilesUpdateWithoutUsersInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experience_years?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   occupation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  base_rate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverage_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverage_radius_km?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  coverage_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   availability?: Prisma.NullableEnumworker_profiles_availabilityFieldUpdateOperationsInput | $Enums.worker_profiles_availability | null
   average_rating?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -615,6 +777,12 @@ export type worker_profilesUncheckedUpdateWithoutUsersInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   experience_years?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   occupation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  base_rate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  base_rate_unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverage_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverage_radius_km?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  coverage_notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   availability?: Prisma.NullableEnumworker_profiles_availabilityFieldUpdateOperationsInput | $Enums.worker_profiles_availability | null
   average_rating?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   total_reviews?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -631,6 +799,12 @@ export type worker_profilesSelect<ExtArgs extends runtime.Types.Extensions.Inter
   description?: boolean
   experience_years?: boolean
   occupation?: boolean
+  specialty?: boolean
+  base_rate?: boolean
+  base_rate_unit?: boolean
+  coverage_city?: boolean
+  coverage_radius_km?: boolean
+  coverage_notes?: boolean
   availability?: boolean
   average_rating?: boolean
   total_reviews?: boolean
@@ -648,6 +822,12 @@ export type worker_profilesSelectScalar = {
   description?: boolean
   experience_years?: boolean
   occupation?: boolean
+  specialty?: boolean
+  base_rate?: boolean
+  base_rate_unit?: boolean
+  coverage_city?: boolean
+  coverage_radius_km?: boolean
+  coverage_notes?: boolean
   availability?: boolean
   average_rating?: boolean
   total_reviews?: boolean
@@ -656,7 +836,7 @@ export type worker_profilesSelectScalar = {
   updated_at?: boolean
 }
 
-export type worker_profilesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "description" | "experience_years" | "occupation" | "availability" | "average_rating" | "total_reviews" | "verified" | "created_at" | "updated_at", ExtArgs["result"]["worker_profiles"]>
+export type worker_profilesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "description" | "experience_years" | "occupation" | "specialty" | "base_rate" | "base_rate_unit" | "coverage_city" | "coverage_radius_km" | "coverage_notes" | "availability" | "average_rating" | "total_reviews" | "verified" | "created_at" | "updated_at", ExtArgs["result"]["worker_profiles"]>
 export type worker_profilesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }
@@ -672,6 +852,12 @@ export type $worker_profilesPayload<ExtArgs extends runtime.Types.Extensions.Int
     description: string | null
     experience_years: number | null
     occupation: string | null
+    specialty: string | null
+    base_rate: runtime.Decimal | null
+    base_rate_unit: string | null
+    coverage_city: string | null
+    coverage_radius_km: number | null
+    coverage_notes: string | null
     availability: $Enums.worker_profiles_availability | null
     average_rating: runtime.Decimal | null
     total_reviews: number | null
@@ -1053,6 +1239,12 @@ export interface worker_profilesFieldRefs {
   readonly description: Prisma.FieldRef<"worker_profiles", 'String'>
   readonly experience_years: Prisma.FieldRef<"worker_profiles", 'Int'>
   readonly occupation: Prisma.FieldRef<"worker_profiles", 'String'>
+  readonly specialty: Prisma.FieldRef<"worker_profiles", 'String'>
+  readonly base_rate: Prisma.FieldRef<"worker_profiles", 'Decimal'>
+  readonly base_rate_unit: Prisma.FieldRef<"worker_profiles", 'String'>
+  readonly coverage_city: Prisma.FieldRef<"worker_profiles", 'String'>
+  readonly coverage_radius_km: Prisma.FieldRef<"worker_profiles", 'Int'>
+  readonly coverage_notes: Prisma.FieldRef<"worker_profiles", 'String'>
   readonly availability: Prisma.FieldRef<"worker_profiles", 'worker_profiles_availability'>
   readonly average_rating: Prisma.FieldRef<"worker_profiles", 'Decimal'>
   readonly total_reviews: Prisma.FieldRef<"worker_profiles", 'Int'>

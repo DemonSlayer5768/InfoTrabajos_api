@@ -107,3 +107,13 @@ export type users = Prisma.usersModel
  * 
  */
 export type worker_profiles = Prisma.worker_profilesModel
+/**
+ * Model user_preferences
+ * 
+ */
+export type user_preferences = Prisma.user_preferencesModel
+/**
+ * Model worker_portfolio_images
+ * 
+ */
+export type worker_portfolio_images = Prisma.worker_portfolio_imagesModel

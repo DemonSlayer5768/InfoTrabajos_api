@@ -43,6 +43,7 @@ export type Email_templatesMinAggregateOutputType = {
   subject: string | null
   html_body: string | null
   text_body: string | null
+  variables: string | null
   locale: string | null
   is_active: boolean | null
   version: number | null
@@ -57,6 +58,7 @@ export type Email_templatesMaxAggregateOutputType = {
   subject: string | null
   html_body: string | null
   text_body: string | null
+  variables: string | null
   locale: string | null
   is_active: boolean | null
   version: number | null
@@ -98,6 +100,7 @@ export type Email_templatesMinAggregateInputType = {
   subject?: true
   html_body?: true
   text_body?: true
+  variables?: true
   locale?: true
   is_active?: true
   version?: true
@@ -112,6 +115,7 @@ export type Email_templatesMaxAggregateInputType = {
   subject?: true
   html_body?: true
   text_body?: true
+  variables?: true
   locale?: true
   is_active?: true
   version?: true
@@ -228,7 +232,7 @@ export type Email_templatesGroupByOutputType = {
   subject: string
   html_body: string
   text_body: string | null
-  variables: runtime.JsonValue | null
+  variables: string | null
   locale: string
   is_active: boolean
   version: number
@@ -266,7 +270,7 @@ export type email_templatesWhereInput = {
   subject?: Prisma.StringFilter<"email_templates"> | string
   html_body?: Prisma.StringFilter<"email_templates"> | string
   text_body?: Prisma.StringNullableFilter<"email_templates"> | string | null
-  variables?: Prisma.JsonNullableFilter<"email_templates">
+  variables?: Prisma.StringNullableFilter<"email_templates"> | string | null
   locale?: Prisma.StringFilter<"email_templates"> | string
   is_active?: Prisma.BoolFilter<"email_templates"> | boolean
   version?: Prisma.IntFilter<"email_templates"> | number
@@ -301,7 +305,7 @@ export type email_templatesWhereUniqueInput = Prisma.AtLeast<{
   subject?: Prisma.StringFilter<"email_templates"> | string
   html_body?: Prisma.StringFilter<"email_templates"> | string
   text_body?: Prisma.StringNullableFilter<"email_templates"> | string | null
-  variables?: Prisma.JsonNullableFilter<"email_templates">
+  variables?: Prisma.StringNullableFilter<"email_templates"> | string | null
   locale?: Prisma.StringFilter<"email_templates"> | string
   is_active?: Prisma.BoolFilter<"email_templates"> | boolean
   version?: Prisma.IntFilter<"email_templates"> | number
@@ -339,7 +343,7 @@ export type email_templatesScalarWhereWithAggregatesInput = {
   subject?: Prisma.StringWithAggregatesFilter<"email_templates"> | string
   html_body?: Prisma.StringWithAggregatesFilter<"email_templates"> | string
   text_body?: Prisma.StringNullableWithAggregatesFilter<"email_templates"> | string | null
-  variables?: Prisma.JsonNullableWithAggregatesFilter<"email_templates">
+  variables?: Prisma.StringNullableWithAggregatesFilter<"email_templates"> | string | null
   locale?: Prisma.StringWithAggregatesFilter<"email_templates"> | string
   is_active?: Prisma.BoolWithAggregatesFilter<"email_templates"> | boolean
   version?: Prisma.IntWithAggregatesFilter<"email_templates"> | number
@@ -354,7 +358,7 @@ export type email_templatesCreateInput = {
   subject: string
   html_body: string
   text_body?: string | null
-  variables?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  variables?: string | null
   locale?: string
   is_active?: boolean
   version?: number
@@ -369,7 +373,7 @@ export type email_templatesUncheckedCreateInput = {
   subject: string
   html_body: string
   text_body?: string | null
-  variables?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  variables?: string | null
   locale?: string
   is_active?: boolean
   version?: number
@@ -384,7 +388,7 @@ export type email_templatesUpdateInput = {
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   html_body?: Prisma.StringFieldUpdateOperationsInput | string
   text_body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  variables?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  variables?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -399,7 +403,7 @@ export type email_templatesUncheckedUpdateInput = {
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   html_body?: Prisma.StringFieldUpdateOperationsInput | string
   text_body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  variables?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  variables?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -414,7 +418,7 @@ export type email_templatesCreateManyInput = {
   subject: string
   html_body: string
   text_body?: string | null
-  variables?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  variables?: string | null
   locale?: string
   is_active?: boolean
   version?: number
@@ -429,7 +433,7 @@ export type email_templatesUpdateManyMutationInput = {
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   html_body?: Prisma.StringFieldUpdateOperationsInput | string
   text_body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  variables?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  variables?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -444,7 +448,7 @@ export type email_templatesUncheckedUpdateManyInput = {
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   html_body?: Prisma.StringFieldUpdateOperationsInput | string
   text_body?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  variables?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  variables?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locale?: Prisma.StringFieldUpdateOperationsInput | string
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -490,6 +494,7 @@ export type email_templatesMaxOrderByAggregateInput = {
   subject?: Prisma.SortOrder
   html_body?: Prisma.SortOrder
   text_body?: Prisma.SortOrder
+  variables?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   version?: Prisma.SortOrder
@@ -504,6 +509,7 @@ export type email_templatesMinOrderByAggregateInput = {
   subject?: Prisma.SortOrder
   html_body?: Prisma.SortOrder
   text_body?: Prisma.SortOrder
+  variables?: Prisma.SortOrder
   locale?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
   version?: Prisma.SortOrder
@@ -578,7 +584,7 @@ export type $email_templatesPayload<ExtArgs extends runtime.Types.Extensions.Int
     subject: string
     html_body: string
     text_body: string | null
-    variables: runtime.JsonValue | null
+    variables: string | null
     locale: string
     is_active: boolean
     version: number
@@ -959,7 +965,7 @@ export interface email_templatesFieldRefs {
   readonly subject: Prisma.FieldRef<"email_templates", 'String'>
   readonly html_body: Prisma.FieldRef<"email_templates", 'String'>
   readonly text_body: Prisma.FieldRef<"email_templates", 'String'>
-  readonly variables: Prisma.FieldRef<"email_templates", 'Json'>
+  readonly variables: Prisma.FieldRef<"email_templates", 'String'>
   readonly locale: Prisma.FieldRef<"email_templates", 'String'>
   readonly is_active: Prisma.FieldRef<"email_templates", 'Boolean'>
   readonly version: Prisma.FieldRef<"email_templates", 'Int'>
